@@ -46,6 +46,7 @@ h1,h2,h3{line-height:1.15;margin:0}
     <a href="#features"><span data-l="ar">المزايا</span><span data-l="en">Features</span></a>
     <a href="#screens"><span data-l="ar">الشاشات</span><span data-l="en">Screens</span></a>
     <a href="#install"><span data-l="ar">التثبيت</span><span data-l="en">Install</span></a>
+    <a href="#iphone"><span data-l="ar">الآيفون</span><span data-l="en">iPhone</span></a>
   </nav>
   <button class="lang" id="lang" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span data-l="ar">English</span><span data-l="en">العربية</span></button>
 </div></header>
@@ -87,11 +88,11 @@ html[lang=en] .phones .p2{transform:rotate(-4deg)}
     <p><span data-l="ar">أذكار الصباح والمساء والنوم وما بعد الصلاة وغيرها، مع عدّاد لكل ذكر وتذكير في وقته. مجاني، بلا إعلانات، ويعمل دون إنترنت.</span><span data-l="en">Morning, evening, sleep, after-prayer and everyday azkar, with a counter for each dhikr and reminders on time. Free, ad-free, and it works offline.</span></p>
     <div class="cta">
       <a class="btn gold" href="UnsAlMuslim.apk" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><span data-l="ar">حمّل التطبيق (APK)</span><span data-l="en">Download the APK</span></a>
-      <a class="btn line" href="#screens"><span data-l="ar">شاهد الشاشات</span><span data-l="en">See the screens</span></a>
+      <a class="btn line" href="#iphone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg><span data-l="ar">للآيفون</span><span data-l="en">For iPhone</span></a>
     </div>
     <ul class="meta">
-      <li><span data-l="ar">أندرويد ٨ فما فوق</span><span data-l="en">Android 8 and newer</span></li>
-      <li><span data-l="ar">الحجم ١٫٣ م.ب</span><span data-l="en">1.3 MB</span></li>
+      <li><span data-l="ar">أندرويد وآيفون</span><span data-l="en">Android and iPhone</span></li>
+      <li><span data-l="ar">مجاني بلا إعلانات</span><span data-l="en">Free, no ads</span></li>
       <li><span data-l="ar">الإصدار ١٫٠</span><span data-l="en">Version 1.0</span></li>
     </ul>
   </div>
@@ -163,7 +164,7 @@ html[lang=ar] .steps li::before{content:counter(s,arabic-indic)}
 .note{margin-top:22px;color:var(--mute);font-size:14.5px}
 </style>
 <section class="sec" id="install"><div class="wrap">
-  <h2><span data-l="ar">التثبيت في أربع خطوات</span><span data-l="en">Install in four steps</span></h2>
+  <h2><span data-l="ar">التثبيت على أندرويد</span><span data-l="en">Install on Android</span></h2>
   <ol class="steps">
     <li><h3><span data-l="ar">حمّل الملف</span><span data-l="en">Download</span></h3><p><span data-l="ar">اضغط زر التحميل من هاتفك الأندرويد.</span><span data-l="en">Tap the download button on your Android phone.</span></p></li>
     <li><h3><span data-l="ar">افتح الملف</span><span data-l="en">Open the file</span></h3><p><span data-l="ar">افتح UnsAlMuslim.apk من الإشعارات أو مجلد التنزيلات.</span><span data-l="en">Open UnsAlMuslim.apk from your notifications or Downloads folder.</span></p></li>
@@ -171,6 +172,34 @@ html[lang=ar] .steps li::before{content:counter(s,arabic-indic)}
     <li><h3><span data-l="ar">فعّل التذكير</span><span data-l="en">Turn on reminders</span></h3><p><span data-l="ar">من الإعدادات اختر أوقاتك واسمح بالإشعارات.</span><span data-l="en">In Settings, pick your times and allow notifications.</span></p></li>
   </ol>
   <p class="note"><span data-l="ar">قد يعرض أندرويد تحذيرًا لأن التطبيق ليس من متجر Google Play بعد. هذا طبيعي للتطبيقات المثبتة مباشرة.</span><span data-l="en">Android may show a warning because the app isn't on Google Play yet. That's normal for apps installed directly.</span></p>
+</div></section>
+
+<style>
+.ios{background:var(--card);border-block:1px solid var(--line)}
+.ios .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
+.ios .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ios .steps li{background:var(--bg)}
+.ios .steps li::before{background:var(--sol)}
+.ios .cta{margin-top:26px}
+.ios .phone{position:relative;width:260px;margin:0 auto}
+.share{display:inline-block;width:18px;height:18px;vertical-align:-3px;margin-inline:2px}
+@media(max-width:900px){.ios .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.ios .steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec ios" id="iphone"><div class="wrap">
+  <div>
+    <h2><span data-l="ar">على الآيفون</span><span data-l="en">On iPhone</span></h2>
+    <p class="lead"><span data-l="ar">أضف التطبيق إلى الشاشة الرئيسية من متصفح Safari، فيفتح كتطبيق ويعمل دون إنترنت. لا يحتاج إلى متجر.</span><span data-l="en">Add the app to your Home Screen from Safari. It opens like an app and works offline, with no store needed.</span></p>
+    <ol class="steps">
+      <li><h3><span data-l="ar">افتح الرابط في Safari</span><span data-l="en">Open the link in Safari</span></h3><p><span data-l="ar">اضغط زر «افتح التطبيق» من آيفونك.</span><span data-l="en">Tap "Open the app" on your iPhone.</span></p></li>
+      <li><h3><span data-l="ar">اضغط زر المشاركة</span><span data-l="en">Tap Share</span></h3><p><span data-l="ar">الزر <svg class="share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M6 11H5v10h14V11h-1"/></svg> في شريط Safari.</span><span data-l="en">The <svg class="share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M6 11H5v10h14V11h-1"/></svg> button in Safari's bar.</span></p></li>
+      <li><h3><span data-l="ar">«إضافة إلى الشاشة الرئيسية»</span><span data-l="en">"Add to Home Screen"</span></h3><p><span data-l="ar">مرّر للأسفل في القائمة واخترها، ثم اضغط «إضافة».</span><span data-l="en">Scroll down the menu, choose it, then tap Add.</span></p></li>
+      <li><h3><span data-l="ar">افتحه من أيقونته</span><span data-l="en">Open it from its icon</span></h3><p><span data-l="ar">يظهر «أنس المسلم» بين تطبيقاتك ويحفظ تقدّمك.</span><span data-l="en">Uns Al Muslim appears with your apps and keeps your progress.</span></p></li>
+    </ol>
+    <div class="cta"><a class="btn gold" href="app/"><span data-l="ar">افتح التطبيق</span><span data-l="en">Open the app</span></a></div>
+    <p class="note"><span data-l="ar">إشعارات التذكير في أوقات محددة متاحة حاليًا في نسخة أندرويد فقط. على الآيفون يظهر التذكير داخل التطبيق عند فتحه.</span><span data-l="en">Timed reminder notifications are Android-only for now. On iPhone, the reminder shows inside the app when you open it.</span></p>
+  </div>
+  <div class="phone" aria-hidden="true"><img src="shots/reader.webp" alt="" width="390" height="844" loading="lazy"></div>
 </div></section>
 
 <style>
