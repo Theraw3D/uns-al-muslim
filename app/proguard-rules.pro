@@ -1,0 +1,1 @@
+-keepclassmembers class com.unsalmuslim.app.UnsBridge { @android.webkit.JavascriptInterface <methods>; }

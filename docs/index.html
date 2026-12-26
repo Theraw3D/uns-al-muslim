@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أنس المسلم — Uns Al Muslim</title>
+<meta name="claude:search" content="Landing page for Uns Al Muslim (أنس المسلم), a free offline Android azkar app with morning, evening, sleep and prayer adhkar, a tap counter, reminders and favorites. Bilingual Arabic and English with a language switch, phone screenshots and an APK download button. Dark teal, black and gold design with Arabic calligraphy.">
+<meta name="description" content="أنس المسلم: تطبيق أذكار مجاني بلا إعلانات ويعمل دون إنترنت — Uns Al Muslim: a free, ad-free, offline azkar app for Android.">
+<meta name="theme-color" content="#171612">
+<link rel="icon" href="icon.png">
+<meta property="og:title" content="أنس المسلم — Uns Al Muslim">
+<meta property="og:description" content="تطبيق أذكار مجاني يعمل دون إنترنت · A free offline azkar app for Android">
+<meta property="og:image" content="shots/home.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#171612;--card:#211F1A;--line:#3A3529;--teal:#1B3B3C;--cretan:#5A8784;--sol:#76ACA9;--brown:#4B4131;--gold:#D4BE85;--ink:#F3EFE4;--mute:#ABA594}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 'IBM Plex Sans Arabic',system-ui,sans-serif;overflow-x:clip}
+html[lang=ar] [data-l=en],html[lang=en] [data-l=ar]{display:none!important}
+a{color:var(--gold)}
+h1,h2,h3{line-height:1.15;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:2px solid var(--sol);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:20;background:rgba(23,22,18,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;margin-inline-end:auto}
+.brand img{width:36px;height:36px;border-radius:9px}
+.links{display:flex;gap:4px}
+.links a{color:var(--mute);text-decoration:none;font-size:15px;padding:8px 12px;border-radius:10px}
+.links a:hover{color:var(--ink);background:var(--card)}
+.lang{height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--cretan);background:var(--teal);color:var(--ink);font:600 14px 'IBM Plex Sans Arabic',sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px}
+.lang svg{width:17px;height:17px}
+@media(max-width:720px){.links{display:none}}
+</style>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="#top"><img src="icon.png" alt="" width="36" height="36"><span data-l="ar">أنس المسلم</span><span data-l="en">Uns Al Muslim</span></a>
+  <nav class="links" aria-label="Sections">
+    <a href="#features"><span data-l="ar">المزايا</span><span data-l="en">Features</span></a>
+    <a href="#screens"><span data-l="ar">الشاشات</span><span data-l="en">Screens</span></a>
+    <a href="#install"><span data-l="ar">التثبيت</span><span data-l="en">Install</span></a>
+  </nav>
+  <button class="lang" id="lang" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span data-l="ar">English</span><span data-l="en">العربية</span></button>
+</div></header>
+
+<style>
+.hero{background:var(--bg);padding:56px 0 0;overflow:hidden;border-bottom:1px solid var(--cretan)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:end}
+.copy{padding-bottom:72px;align-self:center}
+.word{font-family:'Aref Ruqaa',serif;font-weight:700;color:var(--gold);font-size:clamp(56px,8vw,100px);line-height:1.1;display:block;white-space:nowrap}
+.latin{display:block;font-size:15px;letter-spacing:.28em;color:var(--mute);margin-top:10px;direction:ltr;text-align:start}
+html[lang=ar] .latin{text-align:right}
+.hero h1{font-size:clamp(30px,4.2vw,46px);margin-top:26px;font-weight:700}
+.hero p{color:#D2CCBB;max-width:34em;margin:16px 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 24px;border-radius:15px;font-weight:700;font-size:16px;text-decoration:none}
+.btn svg{width:20px;height:20px}
+.btn.gold{background:var(--gold);color:var(--bg)}
+.btn.gold:hover{background:#E5D3A3}
+.btn.line{border:1px solid var(--cretan);color:var(--ink)}
+.btn.line:hover{background:rgba(118,172,169,.12)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;color:var(--mute);font-size:14px;padding:0;list-style:none}
+.meta li{display:flex;align-items:center;gap:7px}
+.meta li::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--sol);transform:rotate(45deg)}
+.phones{position:relative;height:620px}
+.phones::before{content:"";position:absolute;inset:90px 0 0 0;background:var(--teal);border:1px solid var(--cretan);border-bottom:0;border-radius:36px 36px 0 0}
+.phone{position:absolute;width:280px;border-radius:40px;padding:10px;background:#0d0c0a;border:1px solid #3a3529;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.phone img{display:block;width:100%;height:auto;border-radius:31px;aspect-ratio:390/844}
+.phones .p1{bottom:-90px;inset-inline-start:8%;z-index:2}
+.phones .p2{bottom:-30px;inset-inline-start:46%;transform:rotate(4deg);opacity:.95}
+html[lang=en] .phones .p2{transform:rotate(-4deg)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.copy{padding-bottom:10px}.phones{height:480px}.phone{width:230px}.phones .p1{inset-inline-start:calc(50% - 205px)}.phones .p2{inset-inline-start:calc(50% - 15px)}}
+@media(max-width:480px){.phones{height:420px}.phone{width:196px;border-radius:32px;padding:8px}.phone img{border-radius:25px}.phones .p1{inset-inline-start:2%}.phones .p2{inset-inline-start:42%}}
+</style>
+<section class="hero" id="top"><div class="wrap">
+  <div class="copy">
+    <span class="word">أنس المسلم</span>
+    <span class="latin">UNS AL MUSLIM</span>
+    <h1><span data-l="ar">أذكار يومك، في مكان واحد هادئ.</span><span data-l="en">Your daily azkar, in one calm place.</span></h1>
+    <p><span data-l="ar">أذكار الصباح والمساء والنوم وما بعد الصلاة وغيرها، مع عدّاد لكل ذكر وتذكير في وقته. مجاني، بلا إعلانات، ويعمل دون إنترنت.</span><span data-l="en">Morning, evening, sleep, after-prayer and everyday azkar, with a counter for each dhikr and reminders on time. Free, ad-free, and it works offline.</span></p>
+    <div class="cta">
+      <a class="btn gold" href="UnsAlMuslim.apk" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><span data-l="ar">حمّل التطبيق (APK)</span><span data-l="en">Download the APK</span></a>
+      <a class="btn line" href="#screens"><span data-l="ar">شاهد الشاشات</span><span data-l="en">See the screens</span></a>
+    </div>
+    <ul class="meta">
+      <li><span data-l="ar">أندرويد ٨ فما فوق</span><span data-l="en">Android 8 and newer</span></li>
+      <li><span data-l="ar">الحجم ١٫٣ م.ب</span><span data-l="en">1.3 MB</span></li>
+      <li><span data-l="ar">الإصدار ١٫٠</span><span data-l="en">Version 1.0</span></li>
+    </ul>
+  </div>
+  <div class="phones" aria-hidden="true">
+    <div class="phone p2"><img src="shots/reader.webp" alt="" width="390" height="844"></div>
+    <div class="phone p1"><img src="shots/home.webp" alt="" width="390" height="844"></div>
+  </div>
+</div></section>
+
+<style>
+.sec{padding:88px 0}
+.sec h2{font-size:clamp(30px,4vw,42px)}
+.lead{color:var(--mute);margin:12px 0 0;max-width:36em}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.feat i{width:48px;height:48px;border-radius:14px;background:var(--teal);color:var(--sol);display:grid;place-items:center;margin-bottom:16px}
+.feat i svg{width:24px;height:24px}
+.feat h3{font-size:19px}
+.feat p{margin:8px 0 0;color:#C9C3B2;font-size:15.5px}
+.feat.big{background:var(--teal);border-color:var(--cretan)}
+.feat.big i{background:var(--bg);color:var(--gold)}
+.feat.big strong{display:block;font-size:46px;line-height:1;color:var(--gold);margin-bottom:6px}
+@media(max-width:900px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.feats{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="features"><div class="wrap">
+  <h2><span data-l="ar">كل ما تحتاجه للذكر اليومي</span><span data-l="en">Everything you need for daily dhikr</span></h2>
+  <p class="lead"><span data-l="ar">مبني ليكون بسيطًا: تفتح، تذكر، وتعرف أين وصلت.</span><span data-l="en">Built to stay simple: open it, recite, and see where you are.</span></p>
+  <div class="feats">
+    <div class="feat big"><strong><span data-l="ar">١٠</span><span data-l="en">10</span></strong><h3><span data-l="ar">أقسام من الأذكار</span><span data-l="en">Azkar collections</span></h3><p><span data-l="ar">الصباح، المساء، النوم، بعد الصلاة، الاستيقاظ، الوضوء، المسجد، المنزل، الطعام، والسفر. لكل ذكر فضله ومصدره.</span><span data-l="en">Morning, evening, sleep, after prayer, waking, wudu, mosque, home, food and travel. Each dhikr shows its virtue and its source.</span></p></div>
+    <div class="feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2.5"/></svg></i><h3><span data-l="ar">عدّاد لكل ذكر</span><span data-l="en">A counter for each dhikr</span></h3><p><span data-l="ar">اضغط على الذكر ليتناقص العدد مع اهتزاز خفيف، ثم ينتقل تلقائيًا إلى الذكر التالي.</span><span data-l="en">Tap to count down with a light vibration; it moves on to the next dhikr by itself.</span></p></div>
+    <div class="feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></i><h3><span data-l="ar">تذكير الصباح والمساء</span><span data-l="en">Morning and evening reminders</span></h3><p><span data-l="ar">اختر الوقت، ويصلك إشعار كل يوم حتى والتطبيق مغلق.</span><span data-l="en">Pick your times and get a notification every day, even when the app is closed.</span></p></div>
+    <div class="feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 19h16M7 15V9M12 15V5M17 15v-3"/></svg></i><h3><span data-l="ar">تقدّمك اليومي</span><span data-l="en">Today's progress</span></h3><p><span data-l="ar">ترى كم أتممت من كل قسم، ويبدأ العدّ من جديد كل يوم.</span><span data-l="en">See how much of each collection you've finished; counts start fresh every day.</span></p></div>
+    <div class="feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></i><h3><span data-l="ar">المفضلة والبحث</span><span data-l="en">Favorites and search</span></h3><p><span data-l="ar">احفظ ما تحب من الأذكار، وابحث في كل النصوص دون الحاجة لكتابة التشكيل.</span><span data-l="en">Save the azkar you love and search every text without typing the diacritics.</span></p></div>
+    <div class="feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.5 3 8 7 9 4-1 7-4.5 7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></i><h3><span data-l="ar">خاص ويعمل دون إنترنت</span><span data-l="en">Private and offline</span></h3><p><span data-l="ar">لا حساب، ولا إعلانات، ولا تتبّع. كل شيء محفوظ على جهازك.</span><span data-l="en">No account, no ads, no tracking. Everything stays on your phone.</span></p></div>
+  </div>
+</div></section>
+
+<style>
+.screens{background:var(--teal);border-block:1px solid var(--cretan)}
+.shead{display:flex;align-items:end;gap:16px;flex-wrap:wrap}
+.shead .ctl{margin-inline-start:auto;display:flex;gap:8px}
+.ctl button{width:48px;height:48px;border-radius:14px;border:1px solid var(--cretan);background:var(--bg);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.ctl button svg{width:20px;height:20px}
+html[lang=ar] .ctl svg{transform:scaleX(-1)}
+.track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:36px 4px 12px;scrollbar-width:thin;scrollbar-color:var(--cretan) transparent}
+.shot{flex:0 0 250px;scroll-snap-align:start;margin:0}
+.shot .phone{position:static;width:100%;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.shot figcaption{margin-top:14px;font-weight:600}
+.shot figcaption small{display:block;font-weight:400;color:#B9D6D3;font-size:14px}
+</style>
+<section class="sec screens" id="screens"><div class="wrap">
+  <div class="shead">
+    <div><h2><span data-l="ar">نظرة على التطبيق</span><span data-l="en">A look inside</span></h2><p class="lead" style="color:#B9D6D3"><span data-l="ar">لقطات حقيقية من الإصدار ١٫٠. واجهة التطبيق باللغة العربية.</span><span data-l="en">Real screenshots from version 1.0. The app's interface is in Arabic.</span></p></div>
+    <div class="ctl"><button id="prev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></button><button id="next" type="button" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg></button></div>
+  </div>
+  <div class="track" id="track" tabindex="0" aria-label="Screenshots"></div>
+</div></section>
+
+<style>
+.steps{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--gold);color:var(--bg);font-weight:700;margin-bottom:14px}
+html[lang=ar] .steps li::before{content:counter(s,arabic-indic)}
+.steps h3{font-size:17px}
+.steps p{margin:6px 0 0;color:#C9C3B2;font-size:15px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+.note{margin-top:22px;color:var(--mute);font-size:14.5px}
+</style>
+<section class="sec" id="install"><div class="wrap">
+  <h2><span data-l="ar">التثبيت في أربع خطوات</span><span data-l="en">Install in four steps</span></h2>
+  <ol class="steps">
+    <li><h3><span data-l="ar">حمّل الملف</span><span data-l="en">Download</span></h3><p><span data-l="ar">اضغط زر التحميل من هاتفك الأندرويد.</span><span data-l="en">Tap the download button on your Android phone.</span></p></li>
+    <li><h3><span data-l="ar">افتح الملف</span><span data-l="en">Open the file</span></h3><p><span data-l="ar">افتح UnsAlMuslim.apk من الإشعارات أو مجلد التنزيلات.</span><span data-l="en">Open UnsAlMuslim.apk from your notifications or Downloads folder.</span></p></li>
+    <li><h3><span data-l="ar">اسمح بالتثبيت</span><span data-l="en">Allow the install</span></h3><p><span data-l="ar">إن طُلب منك، فعّل «السماح من هذا المصدر» ثم اضغط تثبيت.</span><span data-l="en">If asked, turn on "Allow from this source", then tap Install.</span></p></li>
+    <li><h3><span data-l="ar">فعّل التذكير</span><span data-l="en">Turn on reminders</span></h3><p><span data-l="ar">من الإعدادات اختر أوقاتك واسمح بالإشعارات.</span><span data-l="en">In Settings, pick your times and allow notifications.</span></p></li>
+  </ol>
+  <p class="note"><span data-l="ar">قد يعرض أندرويد تحذيرًا لأن التطبيق ليس من متجر Google Play بعد. هذا طبيعي للتطبيقات المثبتة مباشرة.</span><span data-l="en">Android may show a warning because the app isn't on Google Play yet. That's normal for apps installed directly.</span></p>
+</div></section>
+
+<style>
+.foot{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--mute);font-size:14.5px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+.foot .w{font-family:'Aref Ruqaa',serif;color:var(--gold);font-size:30px;margin-inline-end:auto}
+.foot p{margin:0;max-width:38em}
+</style>
+<footer class="foot"><div class="wrap">
+  <span class="w">أنس المسلم</span>
+  <p><span data-l="ar">نصوص الأذكار من القرآن الكريم والسنة النبوية مع ذكر المصدر لكل ذكر. ذِكرٌ يُؤنِس القلب.</span><span data-l="en">Azkar texts are from the Quran and the Sunnah, each with its source. Remembrance that comforts the heart.</span></p>
+</div></footer>
+
+<script>
+{
+const shots=[
+ ['home','الرئيسية','الذكر المناسب لوقتك وتقدّمك اليوم','Home',"The right azkar for the time of day, and today's progress"],
+ ['reader','قارئ الأذكار','النص والفضل والمصدر وعدّاد لكل ذكر','Reader','Text, virtue, source and a counter for each dhikr'],
+ ['favorites','المفضلة','الأذكار التي حفظتها في مكان واحد','Favorites','The azkar you saved, in one place'],
+ ['settings','الإعدادات','أوقات التذكير وحجم الخط','Settings','Reminder times and text size'],
+ ['done','تقبّل الله','عند إتمام القسم','Done','When you finish a collection']
+];
+const tr=document.getElementById('track');
+tr.innerHTML=shots.map(s=>`<figure class="shot"><div class="phone"><img src="shots/${s[0]}.webp" width="390" height="844" loading="lazy" alt="${s[3]}: ${s[4]}"></div><figcaption><span data-l="ar">${s[1]}<small>${s[2]}</small></span><span data-l="en">${s[3]}<small>${s[4]}</small></span></figcaption></figure>`).join('');
+const step=()=>tr.querySelector('.shot').offsetWidth+22;
+const rtl=()=>document.documentElement.dir==='rtl';
+const go=d=>tr.scrollBy({left:(rtl()?-d:d)*step(),behavior:'smooth'});
+document.getElementById('prev').onclick=()=>go(-1);
+document.getElementById('next').onclick=()=>go(1);
+tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();tr.scrollBy({left:step(),behavior:'smooth'})}if(e.key==='ArrowLeft'){e.preventDefault();tr.scrollBy({left:-step(),behavior:'smooth'})}});
+
+const T={ar:'أنس المسلم — Uns Al Muslim',en:'Uns Al Muslim — أنس المسلم'};
+function setLang(l,save){
+  const h=document.documentElement;h.lang=l;h.dir=l==='ar'?'rtl':'ltr';document.title=T[l];
+  if(save)try{localStorage.setItem('uns-lang',l)}catch(e){}
+}
+let l=null;
+if(location.hash==='#en'||location.hash==='#ar')l=location.hash.slice(1);
+if(!l)try{l=localStorage.getItem('uns-lang')}catch(e){}
+if(!l)l=(navigator.language||'ar').toLowerCase().startsWith('ar')?'ar':'en';
+setLang(l,false);
+document.getElementById('lang').onclick=()=>setLang(document.documentElement.lang==='ar'?'en':'ar',true);
+}
+</script>
+</body>
+</html>
