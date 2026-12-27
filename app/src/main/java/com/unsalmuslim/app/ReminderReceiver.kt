@@ -10,7 +10,7 @@ import android.content.Intent
 class ReminderReceiver : BroadcastReceiver() {
     override fun onReceive(ctx: Context, intent: Intent) {
         val set = intent.getStringExtra(Reminders.EXTRA_SET) ?: "morning"
-        Reminders.ensureChannel(ctx)
+        val channel = Reminders.channelFor(ctx)
         val en = Reminders.isEnglish(ctx)
         val title = when {
             en && set == "morning" -> "Time for the morning azkar"
@@ -26,7 +26,7 @@ class ReminderReceiver : BroadcastReceiver() {
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
-        val n = Notification.Builder(ctx, Reminders.CHANNEL)
+        val n = Notification.Builder(ctx, channel)
             .setSmallIcon(R.drawable.ic_stat_uns)
             .setColor(0xFF1B3B3C.toInt())
             .setContentTitle(title)

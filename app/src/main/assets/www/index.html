@@ -147,6 +147,11 @@ h3{margin:4px 0 0;font-size:18px}
     <button class="btn ghost" id="notifBtn" type="button" data-t="allowNotif">السماح بالإشعارات</button>
     <p class="note" id="notifNote">يظهر التذكير داخل التطبيق عند فتحه بعد الوقت المحدد إن لم تُتمّ الأذكار. إشعارات الجهاز تعمل فقط والتطبيق مفتوح وإذا سمح المتصفح بها.</p>
   </section>
+  <section class="panel hidden" id="soundPanel">
+    <h4 data-t="soundTitle">صوت التذكير</h4>
+    <div class="fsrow two" id="soundRow"><button data-sound="default" data-t="sDefault">نغمة الهاتف</button><button data-sound="chime" data-t="sChime">رنين هادئ</button><button data-sound="beep" data-t="sBeep">صفارة</button><button data-sound="silent" data-t="sSilent">صامت مع اهتزاز</button></div>
+    <button class="btn ghost" id="soundTest" type="button" data-t="soundTest">تجربة الصوت</button>
+  </section>
   <section class="panel">
     <h4 data-t="fsTitle">حجم خط الأذكار</h4>
     <div class="fsrow" id="fsrow"><button data-fs="20px" data-t="fsS">صغير</button><button data-fs="24px" data-t="fsM">متوسط</button><button data-fs="29px" data-t="fsL">كبير</button><button data-fs="34px" data-t="fsXL">أكبر</button></div>
@@ -173,6 +178,41 @@ h3{margin:4px 0 0;font-size:18px}
   <button data-go="favs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span data-t="navFavs">المفضلة</span></button>
   <button data-go="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span data-t="navSet">الإعدادات</span></button>
 </div></nav>
+<style>
+.addbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:16px;border:1px dashed var(--cretan);background:var(--teal);color:var(--ink);font-weight:700;font-size:15px}
+.addbtn svg{width:20px;height:20px}
+.badge{font-size:11.5px;color:var(--gold);border:1px solid var(--covert);padding:2px 8px;border-radius:99px}
+.src.empty{border:0;padding:0}
+.fsrow.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.sheet{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
+.sbox{width:100%;max-width:560px;max-height:92vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:24px 24px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+.sbox h4{margin:0 0 4px;font-size:18px}
+.sbox label{font-size:13.5px;color:var(--mute);font-weight:600}
+.sbox textarea,.sbox input{width:100%;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 12px;font-size:16px;font-family:inherit;resize:vertical}
+#shText{font-family:'Amiri',serif;font-size:20px;line-height:1.8}
+.stepper{display:flex;gap:8px;align-items:center}
+.stepper input{text-align:center;font-weight:700;font-size:20px;height:50px}
+.stepper button{width:50px;height:50px;flex:none;border-radius:12px;border:1px solid var(--cretan);background:var(--teal);color:var(--ink);font-size:24px;font-weight:700}
+.sbox .row2{justify-content:stretch;margin-top:6px}.sbox .row2 .btn{flex:1}
+.danger{color:#E79A8A!important;border-color:#6B3A30!important}
+body.noscroll{overflow:hidden}
+</style>
+<div class="sheet hidden" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle">
+  <form class="sbox" id="shForm">
+    <h4 id="shTitle"></h4>
+    <div id="shTextWrap" style="display:flex;flex-direction:column;gap:6px"><label for="shText" data-t="fText">نص الذكر أو الدعاء</label><textarea id="shText" rows="4" dir="auto"></textarea></div>
+    <label for="shCount" data-t="fCount">عدد المرات</label>
+    <div class="stepper"><button type="button" data-step="-1" data-ta="less" aria-label="إنقاص">−</button><input id="shCount" type="number" min="1" max="9999" inputmode="numeric"><button type="button" data-step="1" data-ta="more" aria-label="زيادة">+</button></div>
+    <p class="note" id="shDefault" style="margin:0"></p>
+    <div id="shMoreWrap" style="display:flex;flex-direction:column;gap:6px">
+      <label for="shMean" data-t="fMean">المعنى أو الترجمة (اختياري)</label><textarea id="shMean" rows="2" dir="auto"></textarea>
+      <label for="shNote" data-t="fNote">ملاحظة أو مصدر (اختياري)</label><input id="shNote" dir="auto">
+    </div>
+    <div class="row2"><button type="submit" class="btn sol" data-t="save">حفظ</button><button type="button" class="btn ghost" id="shCancel" data-t="cancel">إلغاء</button></div>
+    <button type="button" class="btn ghost" id="shRestore"></button>
+    <button type="button" class="btn ghost danger" id="shDelete">حذف</button>
+  </form>
+</div>
 <div class="toast" id="toast" role="status"></div>
 </div>
 
@@ -378,7 +418,11 @@ const L={
   count:n=>num(n)+' أذكار',doneToday:'أتممتها اليوم، تقبّل الله',now:'حان وقتها الآن',doneOf:(a,b)=>`أتممت ${num(a)} من ${num(b)} ذكرًا`,cont:'متابعة',begin:'ابدأ',finished:'تمّت',
   virtue:'فضله: ',copy:'نسخ',favAdd:'إضافة للمفضلة',favDel:'إزالة من المفضلة',countLeft:n=>'عدّ، المتبقي '+num(n),doneMark:'تمّ',openSet:'فتح القسم',accepted:'تقبّل الله',doneSet:t=>`أتممت ${t} لهذا اليوم`,home:'الرئيسية',
   favEmpty:'لم تضف أذكارًا بعد. اضغط على القلب بجانب أي ذكر لحفظه هنا.',noRes:'لا توجد نتائج',toastReset:'تمت إعادة القسم',added:'أُضيف إلى المفضلة',removed:'أُزيل من المفضلة',copied:'تم النسخ',copyFail:'تعذّر النسخ',cleared:'تم مسح تقدّم اليوم',
-  remind:'تذكير: ',timeFor:t=>'حان وقت '+t},
+  remind:'تذكير: ',timeFor:t=>'حان وقت '+t,
+  myTitle:'أذكاري',myShort:'أذكاري',add:'إضافة ذكر',myEmpty:'أضف أدعيتك وأذكارك الخاصة، واختر عدد المرات لكل منها.',edit:'تعديل',newTitle:'ذكر جديد',editTitle:'تعديل الذكر',countTitle:'عدد المرات',
+  fText:'نص الذكر أو الدعاء',fCount:'عدد المرات',fMean:'المعنى أو الترجمة (اختياري)',fNote:'ملاحظة أو مصدر (اختياري)',save:'حفظ',cancel:'إلغاء',del:'حذف',delSure:'اضغط مرة أخرى للحذف',
+  restore:n=>'استعادة العدد الأصلي ('+num(n)+')',defNote:n=>'العدد الوارد: '+num(n)+'. يمكنك تغييره لنفسك.',needText:'اكتب نص الذكر أولًا',saved:'تم الحفظ',deleted:'تم الحذف',changed:'عدد معدّل',less:'إنقاص',more:'زيادة',
+  soundTitle:'صوت التذكير',sDefault:'نغمة الهاتف',sChime:'رنين هادئ',sBeep:'صفارة',sSilent:'صامت مع اهتزاز',soundTest:'تجربة الصوت'},
  en:{brandSub:'Remembrance that comforts the heart',back:'Back',fsBtn:'Text size',setBtn:'Settings and reminders',langBtn:'العربية',start:'Start',search:'Search azkar and duas',cats:'Collections',resetSet:'Reset this collection',
   langTitle:'Language',remTitle:'Reminders',remOn:'Turn on reminders',remM:'Morning azkar',remE:'Evening azkar',allowNotif:'Allow notifications',
   noteNative:'You will get a notification at these times, even when the app is closed, once you allow notifications.',noteWeb:'The reminder shows inside the app when you open it after the set time, if you haven\'t finished. Timed device notifications are available in the Android version.',
@@ -389,7 +433,11 @@ const L={
   count:n=>n+(n===1?' dhikr':' azkar'),doneToday:'Done for today, may Allah accept it',now:'It\'s time for these now',doneOf:(a,b)=>`${a} of ${b} done`,cont:'Continue',begin:'Start',finished:'Done',
   virtue:'Virtue: ',copy:'Copy',favAdd:'Add to favorites',favDel:'Remove from favorites',countLeft:n=>'Count, '+n+' left',doneMark:'Done',openSet:'Open collection',accepted:'May Allah accept it',doneSet:t=>`You've finished “${t}” for today`,home:'Home',
   favEmpty:'No favorites yet. Tap the heart next to any dhikr to save it here.',noRes:'No results',toastReset:'Collection reset',added:'Added to favorites',removed:'Removed from favorites',copied:'Copied',copyFail:'Couldn\'t copy',cleared:'Today\'s progress cleared',
-  remind:'Reminder: ',timeFor:t=>'Time for '+t.toLowerCase()}
+  remind:'Reminder: ',timeFor:t=>'Time for '+t.toLowerCase(),
+  myTitle:'My azkar',myShort:'Mine',add:'Add a dua',myEmpty:'Add your own duas and azkar, and choose how many times for each.',edit:'Edit',newTitle:'New dua',editTitle:'Edit dua',countTitle:'Number of times',
+  fText:'Text of the dua or dhikr',fCount:'How many times',fMean:'Meaning or translation (optional)',fNote:'Note or source (optional)',save:'Save',cancel:'Cancel',del:'Delete',delSure:'Tap again to delete',
+  restore:n=>'Restore original count ('+n+')',defNote:n=>'The original count is '+n+'. You can change it for yourself.',needText:'Write the text first',saved:'Saved',deleted:'Deleted',changed:'Custom count',less:'Fewer',more:'More',
+  soundTitle:'Reminder sound',sDefault:'Phone sound',sChime:'Gentle chime',sBeep:'Beep',sSilent:'Silent, vibrate',soundTest:'Play sound'}
 };
 const NA=window.UnsAndroid||null;
 const $=(i)=>document.getElementById(i);
@@ -398,20 +446,28 @@ const norm=(s)=>s.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'').replac
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();};
 const ico=(p)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p}"/></svg>`;
 
-let S={day:today(),c:{},fav:[],fs:'24px',vib:true,rem:{on:false,m:'06:00',e:'17:00'},seen:{},lang:null};
+let S={day:today(),c:{},fav:[],fs:'24px',vib:true,rem:{on:false,m:'06:00',e:'17:00'},seen:{},lang:null,custom:[],ov:{},sound:'default'};
 try{const o=JSON.parse(localStorage.getItem('uns')||'null');if(o)S=Object.assign(S,o);}catch(e){}
 if(!S.lang)S.lang=(navigator.language||'ar').toLowerCase().startsWith('ar')?'ar':'en';
 if(S.day!==today()){S.day=today();S.c={};S.seen={};}
+if(!Array.isArray(S.custom))S.custom=[];if(!S.ov||typeof S.ov!=='object')S.ov={};
+const PEN='M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4';
+SETS.push({id:'custom',title:'أذكاري',en:'My azkar',short:'Mine',icon:PEN,items:[]});
+const refreshCustom=()=>{SETS.find(x=>x.id==='custom').items=S.custom.map(c=>({t:c.t,n:c.n,s:c.note||'',se:c.note||'',e:c.e||'',f:'',fe:'',cid:c.id,mine:1}));};
+refreshCustom();
 const save=()=>{try{localStorage.setItem('uns',JSON.stringify(S));}catch(e){}};
 const EN_MODE=()=>S.lang==='en';
 const T=(k,...a)=>{const v=L[S.lang][k];return typeof v==='function'?v(...a):v;};
 const num=(x)=>EN_MODE()?String(x):String(x).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
-const title=(s)=>EN_MODE()?s.en:s.title;
+const title=(s)=>s.id==='custom'?T('myTitle'):EN_MODE()?s.en:s.title;
 const shortT=(s)=>EN_MODE()?(s.short||s.en):s.title.replace('أذكار ','').replace('بعد الصلاة','الصلاة');
-const syncRem=()=>{try{if(NA){if(NA.setLanguage)NA.setLanguage(S.lang);NA.scheduleReminders(!!S.rem.on,S.rem.m,S.rem.e);}}catch(e){}};
+const syncRem=()=>{try{if(NA){if(NA.setLanguage)NA.setLanguage(S.lang);if(NA.setSound)NA.setSound(S.sound||'default');NA.scheduleReminders(!!S.rem.on,S.rem.m,S.rem.e);}}catch(e){}};
 
-const get=(sid,i)=>(S.c[sid]&&S.c[sid][i])||0;
-const setProg=(sid)=>{const set=SETS.find(x=>x.id===sid);let done=0;set.items.forEach((it,i)=>{if(get(sid,i)>=it.n)done++;});return{done,total:set.items.length};};
+const itemOf=(sid,i)=>SETS.find(x=>x.id===sid).items[i];
+const sk=(sid,i)=>{const it=itemOf(sid,i);return it&&it.cid?it.cid:i;};
+const N=(sid,i,it)=>{it=it||itemOf(sid,i);if(it.mine)return it.n;const o=S.ov[sid+':'+i];return o>0?o:it.n;};
+const get=(sid,i)=>{const v=S.c[sid];return (v&&v[sk(sid,i)])||0;};
+const setProg=(sid)=>{const set=SETS.find(x=>x.id===sid);let done=0;set.items.forEach((it,i)=>{if(get(sid,i)>=N(sid,i,it))done++;});return{done,total:set.items.length};};
 
 let view='home',cur=null,stack=[];
 
@@ -454,47 +510,48 @@ function renderHome(){
 
 const HEART='M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z';
 function cardHTML(sid,i,it,withCounter=true){
-  const c=get(sid,i),fin=c>=it.n,k=sid+':'+i,fav=S.fav.includes(k),en=EN_MODE();
+  const n=N(sid,i,it),c=get(sid,i),fin=c>=n,k=sid+':'+sk(sid,i),fav=S.fav.includes(k),en=EN_MODE(),ovr=!it.mine&&n!==it.n;
   const f=en?it.fe:it.f;
   return `<article class="card${fin?' fin':''}" id="c-${sid}-${i}" data-sid="${sid}" data-i="${i}">
-  <p class="txt" dir="rtl" lang="ar" data-tap="1">${esc(it.t)}</p>
+  <p class="txt" ${it.mine?'dir="auto"':'dir="rtl" lang="ar"'} data-tap="1">${esc(it.t)}</p>
   ${en&&it.e?`<p class="mean" data-tap="1">${esc(it.e)}</p>`:''}
   ${f?`<div class="fadl"><b>${T('virtue')}</b>${esc(f)}</div>`:''}
-  <div class="foot"><span class="src">${esc(en?it.se:it.s)}</span>
+  <div class="foot">${(en?it.se:it.s)?`<span class="src">${esc(en?it.se:it.s)}</span>`:'<span class="src empty"></span>'}${ovr?`<span class="badge">${T('changed')}</span>`:''}
+  <button class="sm" data-edit aria-label="${T('edit')}">${ico(PEN)}</button>
   <button class="sm" data-copy aria-label="${T('copy')}">${ico('M9 9h12v12H9zM5 15V5a2 2 0 0 1 2-2h8')}</button>
   <button class="sm${fav?' on':''}" data-fav aria-label="${T(fav?'favDel':'favAdd')}" aria-pressed="${fav}">${ico(HEART)}</button>
-  ${withCounter?`<button class="cnt" data-tap="1" aria-label="${T('countLeft',it.n-Math.min(c,it.n))}">${fin?'✓':num(it.n-c)}<small>${fin?T('doneMark'):'/ '+num(it.n)}</small></button>`:`<button class="btn ghost" data-open="${sid}" style="height:40px;font-size:13px">${T('openSet')}</button>`}
+  ${withCounter?`<button class="cnt" data-tap="1" aria-label="${T('countLeft',n-Math.min(c,n))}">${fin?'✓':num(n-c)}<small>${fin?T('doneMark'):'/ '+num(n)}</small></button>`:`<button class="btn ghost" data-open="${sid}" style="height:40px;font-size:13px">${T('openSet')}</button>`}
   </div></article>`;
 }
 
 function renderReader(){
   const set=SETS.find(x=>x.id===cur);
-  const first=set.items.findIndex((it,i)=>get(cur,i)<it.n);
-  let html=set.items.map((it,i)=>cardHTML(cur,i,it)).join('');
-  html+=`<div class="donebox ${first===-1?'':'hidden'}" id="donebox"><strong>${T('accepted')}</strong><span>${esc(T('doneSet',title(set)))}</span><div class="row2"><button class="btn sol" data-home>${T('home')}</button><button class="btn ghost" data-reset>${T('resetSet')}</button></div></div>`;
+  const first=set.items.findIndex((it,i)=>get(cur,i)<N(cur,i,it));
+  let html=(cur==='custom'?`<button class="addbtn" data-add>${ico('M12 5v14M5 12h14')}<span>${T('add')}</span></button>${set.items.length?'':`<p class="empty">${T('myEmpty')}</p>`}`:'')+set.items.map((it,i)=>cardHTML(cur,i,it)).join('');
+  html+=`<div class="donebox ${first===-1&&set.items.length?'':'hidden'}" id="donebox"><strong>${T('accepted')}</strong><span>${esc(T('doneSet',title(set)))}</span><div class="row2"><button class="btn sol" data-home>${T('home')}</button><button class="btn ghost" data-reset>${T('resetSet')}</button></div></div>`;
   $('cards').innerHTML=html;
   markCur();updProg();
 }
 function markCur(){
-  const set=SETS.find(x=>x.id===cur);const first=set.items.findIndex((it,i)=>get(cur,i)<it.n);
+  const set=SETS.find(x=>x.id===cur);const first=set.items.findIndex((it,i)=>get(cur,i)<N(cur,i,it));
   document.querySelectorAll('#cards .card').forEach(c=>c.classList.toggle('cur',+c.dataset.i===first));
-  $('donebox').classList.toggle('hidden',first!==-1);
+  $('donebox').classList.toggle('hidden',first!==-1||!set.items.length);
   return first;
 }
-function updProg(){const p=setProg(cur);$('progTxt').textContent=num(p.done)+' / '+num(p.total);$('progBar').style.width=(p.done/p.total*100)+'%';}
+function updProg(){const p=setProg(cur);$('progTxt').textContent=num(p.done)+' / '+num(p.total);$('progBar').style.width=(p.total?p.done/p.total*100:0)+'%';}
 
 function tap(sid,i){
   const set=SETS.find(x=>x.id===sid),it=set.items[i];
-  let c=get(sid,i);if(c>=it.n)return;
-  S.c[sid]=S.c[sid]||{};S.c[sid][i]=++c;save();
-  if(S.vib)try{NA?NA.vibrate(c>=it.n?60:15):navigator.vibrate&&navigator.vibrate(c>=it.n?[30,60,30]:15);}catch(e){}
+  const n=N(sid,i,it);let c=get(sid,i);if(c>=n)return;
+  S.c[sid]=S.c[sid]||{};S.c[sid][sk(sid,i)]=++c;save();
+  if(S.vib)try{NA?NA.vibrate(c>=n?60:15):navigator.vibrate&&navigator.vibrate(c>=n?[30,60,30]:15);}catch(e){}
   const el=$('c-'+sid+'-'+i);
   if(el){el.outerHTML=cardHTML(sid,i,it,view!=='favs');}
-  if(view==='reader'){updProg();const nx=markCur();if(c>=it.n){const t=nx===-1?$('donebox'):$('c-'+sid+'-'+nx);t&&t.scrollIntoView({behavior:'smooth',block:'start'});}}
+  if(view==='reader'){updProg();const nx=markCur();if(c>=n){const t=nx===-1?$('donebox'):$('c-'+sid+'-'+nx);t&&t.scrollIntoView({behavior:'smooth',block:'start'});}}
 }
 
 function renderFavs(){
-  const list=S.fav.map(k=>{const [sid,i]=k.split(':');const s=SETS.find(x=>x.id===sid);return s&&s.items[+i]?cardHTML(sid,+i,s.items[+i],false):'';}).join('');
+  const list=S.fav.map(k=>{const [sid,key]=k.split(':');const s=SETS.find(x=>x.id===sid);if(!s)return '';const i=sid==='custom'?s.items.findIndex(x=>x.cid===key):+key;return i>=0&&s.items[i]?cardHTML(sid,i,s.items[i],false):'';}).join('');
   $('favList').innerHTML=list||`<p class="empty">${T('favEmpty')}</p>`;
 }
 
@@ -502,6 +559,8 @@ function renderSettings(){
   $('remOn').checked=S.rem.on;$('remM').value=S.rem.m;$('remE').value=S.rem.e;$('vib').checked=S.vib;
   document.querySelectorAll('#fsrow button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fs===S.fs));
   document.querySelectorAll('#langRow button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===S.lang));
+  $('soundPanel').classList.toggle('hidden',!(NA&&NA.setSound));
+  document.querySelectorAll('#soundRow button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sound===(S.sound||'default')));
 }
 
 function search(q){
@@ -523,7 +582,10 @@ document.addEventListener('click',e=>{
   if(b.hasAttribute('data-home')){stack=[];show('home',null,false);return;}
   if(b.hasAttribute('data-reset')||b.id==='resetSet'){S.c[cur]={};save();renderReader();window.scrollTo(0,0);toast(T('toastReset'));return;}
   if(card&&b.dataset.tap&&view==='reader'){if(window.getSelection&&String(window.getSelection()).length&&b.tagName!=='BUTTON')return;tap(card.dataset.sid,+card.dataset.i);return;}
-  if(card&&b.hasAttribute('data-fav')){const k=card.dataset.sid+':'+card.dataset.i;const ix=S.fav.indexOf(k);ix>=0?S.fav.splice(ix,1):S.fav.push(k);save();const s=SETS.find(x=>x.id===card.dataset.sid);card.outerHTML=cardHTML(card.dataset.sid,+card.dataset.i,s.items[+card.dataset.i],view==='reader');toast(T(ix>=0?'removed':'added'));if(view==='favs')renderFavs();return;}
+  if(b.hasAttribute('data-add')){openEdit('custom',-1);return;}
+  if(b.dataset.sound){S.sound=b.dataset.sound;save();syncRem();renderSettings();return;}
+  if(card&&b.hasAttribute('data-edit')){openEdit(card.dataset.sid,+card.dataset.i);return;}
+  if(card&&b.hasAttribute('data-fav')){const k=card.dataset.sid+':'+sk(card.dataset.sid,+card.dataset.i);const ix=S.fav.indexOf(k);ix>=0?S.fav.splice(ix,1):S.fav.push(k);save();const s=SETS.find(x=>x.id===card.dataset.sid);card.outerHTML=cardHTML(card.dataset.sid,+card.dataset.i,s.items[+card.dataset.i],view==='reader');toast(T(ix>=0?'removed':'added'));if(view==='favs')renderFavs();return;}
   if(card&&b.hasAttribute('data-copy')){const s=SETS.find(x=>x.id===card.dataset.sid);const it=s.items[+card.dataset.i];const txt=it.t+(EN_MODE()&&it.e?'\n\n'+it.e:'')+'\n('+(EN_MODE()?it.se:it.s)+')';if(NA){NA.copy(txt);toast(T('copied'));}else try{navigator.clipboard.writeText(txt).then(()=>toast(T('copied')),()=>toast(T('copyFail')));}catch(err){toast(T('copyFail'));}return;}
 });
 $('back').onclick=()=>{const p=stack.pop();p?show(p[0],p[1],false):show('home',null,false);};
@@ -559,7 +621,46 @@ function checkRem(){
   if(!S.seen[due]){S.seen[due]=1;save();try{if(!NA&&window.Notification&&Notification.permission==='granted')new Notification(EN_MODE()?'Uns Al Muslim':'أنس المسلم',{body:T('timeFor',title(s))});}catch(e){}}
 }
 
-window.unsBack=()=>{if(view==='home'){if($('q').value){$('q').value='';search('');return true;}return false;}$('back').click();return true;};
+let ed=null;
+function openEdit(sid,i){
+  const it=i>=0?itemOf(sid,i):null,mine=sid==='custom';
+  ed={sid,i,mine,armed:false};
+  $('shTitle').textContent=T(mine?(it?'editTitle':'newTitle'):'countTitle');
+  $('shTextWrap').classList.toggle('hidden',!mine);$('shMoreWrap').classList.toggle('hidden',!mine);
+  $('shText').value=mine&&it?it.t:'';$('shMean').value=mine&&it?it.e:'';$('shNote').value=mine&&it?it.s:'';
+  $('shCount').value=it?N(sid,i,it):33;
+  $('shDefault').classList.toggle('hidden',mine);$('shRestore').classList.toggle('hidden',mine||!it||N(sid,i,it)===it.n);
+  if(!mine&&it){$('shDefault').textContent=T('defNote',it.n);$('shRestore').textContent=T('restore',it.n);}
+  $('shDelete').classList.toggle('hidden',!(mine&&it));$('shDelete').textContent=T('del');
+  $('sheet').classList.remove('hidden');document.body.classList.add('noscroll');
+  setTimeout(()=>(mine?$('shText'):$('shCount')).focus(),50);
+}
+function closeEdit(){$('sheet').classList.add('hidden');document.body.classList.remove('noscroll');ed=null;}
+function afterEdit(msg){closeEdit();refreshCustom();save();if(view==='reader'){const y=window.scrollY;show('reader',cur,false);window.scrollTo(0,y);}else if(view==='favs')renderFavs();else show(view,cur,false);toast(T(msg));}
+$('shForm').onsubmit=e=>{
+  e.preventDefault();if(!ed)return;
+  const n=Math.max(1,Math.min(9999,parseInt($('shCount').value,10)||1));
+  if(ed.mine){
+    const t=$('shText').value.trim();if(!t){toast(T('needText'));$('shText').focus();return;}
+    const rec={t,n,e:$('shMean').value.trim(),note:$('shNote').value.trim()};
+    if(ed.i>=0){const id=itemOf('custom',ed.i).cid;const c=S.custom.find(x=>x.id===id);Object.assign(c,rec);}
+    else S.custom.push(Object.assign({id:'c'+Date.now().toString(36)},rec));
+  }else{const it=itemOf(ed.sid,ed.i),k=ed.sid+':'+ed.i;if(n===it.n)delete S.ov[k];else S.ov[k]=n;}
+  afterEdit('saved');
+};
+$('shCancel').onclick=closeEdit;
+$('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))closeEdit();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ed)closeEdit();});
+$('shRestore').onclick=()=>{if(!ed)return;delete S.ov[ed.sid+':'+ed.i];afterEdit('saved');};
+$('shDelete').onclick=()=>{
+  if(!ed)return;if(!ed.armed){ed.armed=true;$('shDelete').textContent=T('delSure');return;}
+  const id=itemOf('custom',ed.i).cid;S.custom=S.custom.filter(x=>x.id!==id);S.fav=S.fav.filter(k=>k!=='custom:'+id);if(S.c.custom)delete S.c.custom[id];
+  afterEdit('deleted');
+};
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{const v=(parseInt($('shCount').value,10)||0)+(+b.dataset.step);$('shCount').value=Math.max(1,Math.min(9999,v));});
+$('soundTest').onclick=()=>{try{NA&&NA.previewSound&&NA.previewSound(S.sound||'default');}catch(e){}};
+
+window.unsBack=()=>{if(ed){closeEdit();return true;}if(view==='home'){if($('q').value){$('q').value='';search('');return true;}return false;}$('back').click();return true;};
 const _o=new URLSearchParams(location.search).get('open');
 applyLang();applyFs();show('home',null,false);syncRem();checkRem();if(_o&&SETS.some(x=>x.id===_o))show('reader',_o);
 setInterval(()=>{checkRem();if(view==='home'&&!$('q').value)renderHome();},60000);

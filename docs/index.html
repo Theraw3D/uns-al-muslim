@@ -112,10 +112,11 @@ html[lang=en] .phones .p2{transform:rotate(-4deg)}
 .feat i svg{width:24px;height:24px}
 .feat h3{font-size:19px}
 .feat p{margin:8px 0 0;color:#C9C3B2;font-size:15.5px}
-.feat.big{background:var(--teal);border-color:var(--cretan)}
+.feat.big{background:var(--teal);border-color:var(--cretan);grid-column:span 2}
+@media(max-width:560px){.feat.big{grid-column:auto}}
 .feat.big i{background:var(--bg);color:var(--gold)}
 .feat.big strong{display:block;font-size:46px;line-height:1;color:var(--gold);margin-bottom:6px}
-@media(max-width:900px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}.feat.big{grid-column:span 2}}
 @media(max-width:560px){.feats{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="sec" id="features"><div class="wrap">
@@ -123,10 +124,12 @@ html[lang=en] .phones .p2{transform:rotate(-4deg)}
   <p class="lead"><span data-l="ar">مبني ليكون بسيطًا: تفتح، تذكر، وتعرف أين وصلت.</span><span data-l="en">Built to stay simple: open it, recite, and see where you are.</span></p>
   <div class="feats">
     <div class="feat big"><strong><span data-l="ar">١٠</span><span data-l="en">10</span></strong><h3><span data-l="ar">أقسام من الأذكار</span><span data-l="en">Azkar collections</span></h3><p><span data-l="ar">الصباح، المساء، النوم، بعد الصلاة، الاستيقاظ، الوضوء، المسجد، المنزل، الطعام، والسفر. لكل ذكر فضله ومصدره، ومعناه بالإنجليزية عند اختيارها.</span><span data-l="en">Morning, evening, sleep, after prayer, waking, wudu, mosque, home, food and travel. Each dhikr shows its virtue and its source, with an English meaning when you switch to English.</span></p></div>
-    <div class="feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2.5"/></svg></i><h3><span data-l="ar">عدّاد لكل ذكر</span><span data-l="en">A counter for each dhikr</span></h3><p><span data-l="ar">اضغط على الذكر ليتناقص العدد مع اهتزاز خفيف، ثم ينتقل تلقائيًا إلى الذكر التالي.</span><span data-l="en">Tap to count down with a light vibration; it moves on to the next dhikr by itself.</span></p></div>
-    <div class="feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></i><h3><span data-l="ar">تذكير الصباح والمساء</span><span data-l="en">Morning and evening reminders</span></h3><p><span data-l="ar">اختر الوقت، ويصلك إشعار كل يوم حتى والتطبيق مغلق.</span><span data-l="en">Pick your times and get a notification every day, even when the app is closed.</span></p></div>
+    <div class="feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2.5"/></svg></i><h3><span data-l="ar">عدّاد لكل ذكر</span><span data-l="en">A counter for each dhikr</span></h3><p><span data-l="ar">اضغط على الذكر ليتناقص العدد مع اهتزاز خفيف، وينتقل تلقائيًا إلى الذكر التالي. ويمكنك تغيير عدد أي ذكر لنفسك.</span><span data-l="en">Tap to count down with a light vibration, and it moves on to the next dhikr by itself. You can change the count of any dhikr for yourself.</span></p></div>
+    <div class="feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></i><h3><span data-l="ar">تذكير الصباح والمساء</span><span data-l="en">Morning and evening reminders</span></h3><p><span data-l="ar">اختر الوقت وصوت التنبيه: نغمة الهاتف أو رنين هادئ أو صفارة أو صامت مع اهتزاز. يصلك كل يوم حتى والتطبيق مغلق.</span><span data-l="en">Pick your times and the sound: your phone's tone, a gentle chime, a beep, or silent with vibration. It arrives every day, even when the app is closed.</span></p></div>
     <div class="feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 19h16M7 15V9M12 15V5M17 15v-3"/></svg></i><h3><span data-l="ar">تقدّمك اليومي</span><span data-l="en">Today's progress</span></h3><p><span data-l="ar">ترى كم أتممت من كل قسم، ويبدأ العدّ من جديد كل يوم.</span><span data-l="en">See how much of each collection you've finished; counts start fresh every day.</span></p></div>
     <div class="feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></i><h3><span data-l="ar">المفضلة والبحث</span><span data-l="en">Favorites and search</span></h3><p><span data-l="ar">احفظ ما تحب من الأذكار، وابحث في كل النصوص دون الحاجة لكتابة التشكيل.</span><span data-l="en">Save the azkar you love and search every text without typing the diacritics.</span></p></div>
+    <div class="feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg></i><h3><span data-l="ar">أذكارك الخاصة</span><span data-l="en">Your own azkar</span></h3><p><span data-l="ar">أضف أدعيتك في «أذكاري» واختر عدد المرات، مع معنى أو ملاحظة إن شئت، وعدّها مثل باقي الأذكار.</span><span data-l="en">Add your own duas under "My azkar", choose how many times, add a meaning or note if you like, and count them like the rest.</span></p></div>
+    <div class="feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></i><h3><span data-l="ar">بالعربية والإنجليزية</span><span data-l="en">Arabic and English</span></h3><p><span data-l="ar">بدّل اللغة من الإعدادات. في الإنجليزية يبقى النص العربي للقراءة مع معناه بالإنجليزية.</span><span data-l="en">Switch language in Settings. In English, the Arabic stays for recitation, with its meaning in English.</span></p></div>
     <div class="feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.5 3 8 7 9 4-1 7-4.5 7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></i><h3><span data-l="ar">خاص ويعمل دون إنترنت</span><span data-l="en">Private and offline</span></h3><p><span data-l="ar">لا حساب، ولا إعلانات، ولا تتبّع. كل شيء محفوظ على جهازك.</span><span data-l="en">No account, no ads, no tracking. Everything stays on your phone.</span></p></div>
   </div>
 </div></section>
@@ -218,8 +221,9 @@ html[lang=ar] .steps li::before{content:counter(s,arabic-indic)}
 const shots=[
  ['home','الرئيسية','الذكر المناسب لوقتك وتقدّمك اليوم','Home',"The right azkar for the time of day, and today's progress"],
  ['reader','قارئ الأذكار','النص والفضل والمصدر وعدّاد لكل ذكر','Reader','Text, virtue, source and a counter for each dhikr'],
- ['favorites','المفضلة','الأذكار التي حفظتها في مكان واحد','Favorites','The azkar you saved, in one place'],
- ['settings','الإعدادات','أوقات التذكير وحجم الخط','Settings','Reminder times and text size'],
+ ['custom','أذكاري','أدعيتك الخاصة بعدد المرات الذي تختاره','My azkar','Your own duas, with the count you choose'],
+ ['edit','إضافة وتعديل','النص والعدد والمعنى والملاحظة','Add and edit','Text, count, meaning and note'],
+ ['settings','الإعدادات','اللغة وأوقات التذكير وصوته','Settings','Language, reminder times and sound'],
  ['done','تقبّل الله','عند إتمام القسم','Done','When you finish a collection']
 ];
 const tr=document.getElementById('track');
