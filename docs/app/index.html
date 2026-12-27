@@ -12,15 +12,19 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="أنس المسلم">
-<meta name="claude:search" content="Uns Al Muslim (أنس المسلم) is an Arabic azkar app: morning, evening, sleep, prayer and daily adhkar with a tap counter for each dhikr. Users track today's progress, save favorites, search all azkar and set morning and evening reminders. Dark teal, black and gold design with Arabic calligraphy, similar to Hisn al-Muslim apps.">
+<meta name="claude:search" content="Uns Al Muslim (أنس المسلم) is an Arabic and English azkar app: morning, evening, sleep, prayer and daily adhkar with a tap counter for each dhikr. Users track today's progress, save favorites, search all azkar and set morning and evening reminders. Dark teal, black and gold design with Arabic calligraphy, similar to Hisn al-Muslim apps.">
 <style>
 @font-face{font-family:'Amiri';font-weight:400;font-display:swap;src:url(fonts/amiri-arabic-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Amiri';font-weight:700;font-display:swap;src:url(fonts/amiri-arabic-700-normal.woff2) format('woff2')}
 @font-face{font-family:'Aref Ruqaa';font-weight:700;font-display:swap;src:url(fonts/aref-ruqaa-arabic-700-normal.woff2) format('woff2')}
-@font-face{font-family:'IBM Plex Sans Arabic';font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2) format('woff2')}
-@font-face{font-family:'IBM Plex Sans Arabic';font-weight:500;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2) format('woff2')}
-@font-face{font-family:'IBM Plex Sans Arabic';font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2) format('woff2')}
-@font-face{font-family:'IBM Plex Sans Arabic';font-weight:700;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans Arabic';font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:'IBM Plex Sans Arabic';font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans Arabic';font-weight:500;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:'IBM Plex Sans Arabic';font-weight:500;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans Arabic';font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:'IBM Plex Sans Arabic';font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans Arabic';font-weight:700;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:'IBM Plex Sans Arabic';font-weight:700;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{color-scheme:dark;--bg:#171612;--card:#211F1A;--line:#3A3529;--teal:#1B3B3C;--cretan:#5A8784;--sol:#76ACA9;--brown:#4B4131;--covert:#81765B;--gold:#D4BE85;--ink:#F3EFE4;--mute:#ABA594;--fs:24px}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'IBM Plex Sans Arabic',system-ui,sans-serif;overflow-x:clip}
@@ -43,17 +47,22 @@ a{color:var(--gold)}
 .top small{color:var(--mute);font-size:13px}
 .ib{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;flex:none}
 .ib svg{width:21px;height:21px}
+.lb{height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--cretan);background:var(--teal);color:var(--ink);font-weight:600;font-size:14px;flex:none}
+html[dir=ltr] #back svg{transform:scaleX(-1)}
+html[lang=en] .donebox strong{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-size:26px}
+.top h1.plain{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-size:24px;color:var(--ink)}
 .banner{margin:8px 18px 0;padding:12px 14px;border-radius:14px;background:var(--brown);border:1px solid var(--covert);display:flex;gap:10px;align-items:center;font-size:14px}
 .banner b{color:var(--gold)}
 .banner button{margin-inline-start:auto;height:36px;padding:0 14px;border-radius:10px;border:0;background:var(--gold);color:var(--bg);font-weight:700}
 </style>
 <header class="top">
-  <button class="ib hidden" id="back" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  <button class="ib hidden" id="back" aria-label="رجوع" data-ta="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg></button>
   <div class="ttl"><h1 id="title">أنس المسلم</h1><small id="sub">ذِكرٌ يُؤنِس القلب</small></div>
-  <button class="ib hidden" id="fsBtn" aria-label="تكبير الخط"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18 9 6l5 12M5.6 14h6.8M17 10v6M14 13h6"/></svg></button>
-  <button class="ib" id="setBtn" aria-label="الإعدادات والتذكير"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button>
+  <button class="lb" id="langBtn" type="button" data-t="langBtn">English</button>
+  <button class="ib hidden" id="fsBtn" aria-label="تكبير الخط" data-ta="fsBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18 9 6l5 12M5.6 14h6.8M17 10v6M14 13h6"/></svg></button>
+  <button class="ib" id="setBtn" aria-label="الإعدادات والتذكير" data-ta="setBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button>
 </header>
-<div class="banner hidden" id="banner"><span id="bannerTxt"></span><button id="bannerGo">ابدأ</button></div>
+<div class="banner hidden" id="banner"><span id="bannerTxt"></span><button id="bannerGo" data-t="start">ابدأ</button></div>
 
 <style>
 .view{padding:10px 18px 0;display:flex;flex-direction:column;gap:16px}
@@ -82,11 +91,11 @@ h3{margin:4px 0 0;font-size:18px}
 .empty{color:var(--mute);text-align:center;padding:30px 10px}
 </style>
 <main class="view" id="home">
-  <label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="ابحث في الأذكار والأدعية" aria-label="بحث"></label>
+  <label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="ابحث في الأذكار والأدعية" aria-label="بحث" data-tp="search" data-ta="search"></label>
   <div id="homeMain">
     <section class="hero" id="hero"></section>
     <div class="quick" id="quick" style="margin-top:16px"></div>
-    <h3 style="margin-top:18px">الأقسام</h3>
+    <h3 style="margin-top:18px" data-t="cats">الأقسام</h3>
     <div class="list" id="cats" style="margin-top:10px"></div>
   </div>
   <div class="list hidden" id="results"></div>
@@ -99,6 +108,7 @@ h3{margin:4px 0 0;font-size:18px}
 .card.cur{border-color:var(--cretan)}
 .card.fin{opacity:.55}
 .txt{margin:0;font-family:'Amiri',serif;font-size:var(--fs);line-height:2;white-space:pre-line;text-align:center;cursor:pointer;user-select:text}
+.mean{margin:-4px 0 0;font-size:15.5px;line-height:1.7;color:#D2CCBB;white-space:pre-line;cursor:pointer}
 .fadl{font-size:13.5px;color:#D2CCBB;line-height:1.8;border-top:1px solid var(--line);padding-top:10px}
 .fadl b{color:var(--gold);font-weight:600}
 .foot{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -114,7 +124,7 @@ h3{margin:4px 0 0;font-size:18px}
 .btn.sol{background:var(--sol);color:var(--bg)}.btn.ghost{background:none;border:1px solid var(--line);color:var(--ink)}
 </style>
 <main class="view hidden" id="reader">
-  <div class="prog"><span id="progTxt"></span><div class="bar"><i id="progBar"></i></div><button class="sm" id="resetSet" aria-label="إعادة القسم"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></div>
+  <div class="prog"><span id="progTxt"></span><div class="bar"><i id="progBar"></i></div><button class="sm" id="resetSet" aria-label="إعادة القسم" data-ta="resetSet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></div>
   <div class="list" id="cards" style="gap:12px"></div>
 </main>
 
@@ -134,22 +144,26 @@ h3{margin:4px 0 0;font-size:18px}
 </style>
 <main class="view hidden" id="settings">
   <section class="panel">
-    <h4>التذكير</h4>
-    <div class="field"><label for="remOn">تفعيل التذكير</label><input type="checkbox" class="sw" id="remOn"></div>
-    <div class="field"><label for="remM">أذكار الصباح</label><input type="time" id="remM" value="06:00"></div>
-    <div class="field"><label for="remE">أذكار المساء</label><input type="time" id="remE" value="17:00"></div>
-    <button class="btn ghost" id="notifBtn" type="button">السماح بالإشعارات</button>
-    <p class="note" id="notifNote">في نسخة الآيفون يظهر التذكير داخل التطبيق عند فتحه بعد الوقت المحدد إن لم تُتمّ الأذكار. إشعارات الجهاز في الأوقات المحددة متاحة في نسخة أندرويد.</p>
+    <h4 data-t="langTitle">اللغة</h4>
+    <div class="fsrow" id="langRow"><button data-lang="ar" lang="ar">العربية</button><button data-lang="en" lang="en">English</button></div>
   </section>
   <section class="panel">
-    <h4>حجم خط الأذكار</h4>
-    <div class="fsrow" id="fsrow"><button data-fs="20px">صغير</button><button data-fs="24px">متوسط</button><button data-fs="29px">كبير</button><button data-fs="34px">أكبر</button></div>
-    <div class="field"><label for="vib">اهتزاز عند العدّ</label><input type="checkbox" class="sw" id="vib" checked></div>
+    <h4 data-t="remTitle">التذكير</h4>
+    <div class="field"><label for="remOn" data-t="remOn">تفعيل التذكير</label><input type="checkbox" class="sw" id="remOn"></div>
+    <div class="field"><label for="remM" data-t="remM">أذكار الصباح</label><input type="time" id="remM" value="06:00"></div>
+    <div class="field"><label for="remE" data-t="remE">أذكار المساء</label><input type="time" id="remE" value="17:00"></div>
+    <button class="btn ghost" id="notifBtn" type="button" data-t="allowNotif">السماح بالإشعارات</button>
+    <p class="note" id="notifNote">يظهر التذكير داخل التطبيق عند فتحه بعد الوقت المحدد إن لم تُتمّ الأذكار. إشعارات الجهاز تعمل فقط والتطبيق مفتوح وإذا سمح المتصفح بها.</p>
   </section>
   <section class="panel">
-    <h4>عن التطبيق</h4>
-    <p class="note">نصوص الأذكار مأخوذة من الكتاب والسنة كما في كتب الأذكار المعروفة، مع ذكر المصدر لكل ذكر. يُنصح بمراجعتها مع مختص قبل النشر.</p>
-    <button class="btn ghost" id="resetAll" type="button">مسح تقدّم اليوم</button>
+    <h4 data-t="fsTitle">حجم خط الأذكار</h4>
+    <div class="fsrow" id="fsrow"><button data-fs="20px" data-t="fsS">صغير</button><button data-fs="24px" data-t="fsM">متوسط</button><button data-fs="29px" data-t="fsL">كبير</button><button data-fs="34px" data-t="fsXL">أكبر</button></div>
+    <div class="field"><label for="vib" data-t="vib">اهتزاز عند العدّ</label><input type="checkbox" class="sw" id="vib" checked></div>
+  </section>
+  <section class="panel">
+    <h4 data-t="about">عن التطبيق</h4>
+    <p class="note" data-t="aboutTxt">نصوص الأذكار مأخوذة من الكتاب والسنة كما في كتب الأذكار المعروفة، مع ذكر المصدر لكل ذكر. يُنصح بمراجعتها مع مختص قبل النشر.</p>
+    <button class="btn ghost" id="resetAll" type="button" data-t="resetAll">مسح تقدّم اليوم</button>
   </section>
 </main>
 
@@ -162,10 +176,10 @@ h3{margin:4px 0 0;font-size:18px}
 .toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:12px;font-size:14px;font-weight:600;z-index:20;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.show{opacity:1}
 </style>
-<nav class="nav" aria-label="التنقل"><div>
-  <button data-go="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7M5 10v10h14V10"/></svg>الرئيسية</button>
-  <button data-go="favs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>المفضلة</button>
-  <button data-go="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>الإعدادات</button>
+<nav class="nav" aria-label="التنقل" data-ta="nav"><div>
+  <button data-go="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7M5 10v10h14V10"/></svg><span data-t="navHome">الرئيسية</span></button>
+  <button data-go="favs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span data-t="navFavs">المفضلة</span></button>
+  <button data-go="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span data-t="navSet">الإعدادات</span></button>
 </div></nav>
 <div class="toast" id="toast" role="status"></div>
 </div>
@@ -263,25 +277,161 @@ const SETS=[
  ]}
 ];
 
+const KURSI_EN='I seek refuge in Allah from Satan the outcast.\nAllah: there is no god but Him, the Ever-Living, the Sustainer of all. Neither drowsiness nor sleep overtakes Him. To Him belongs whatever is in the heavens and whatever is on the earth. Who could intercede with Him except by His permission? He knows what is before them and what is behind them, and they grasp nothing of His knowledge except what He wills. His Kursi extends over the heavens and the earth, and preserving them does not tire Him. He is the Most High, the Most Great.';
+const IKH_EN='In the name of Allah, the Most Gracious, the Most Merciful.\nSay: He is Allah, the One. Allah, the Eternal Refuge. He neither begets nor was He begotten, and there is none comparable to Him.';
+const FAL_EN='In the name of Allah, the Most Gracious, the Most Merciful.\nSay: I seek refuge in the Lord of daybreak, from the evil of what He has created, from the evil of darkness when it settles, from the evil of those who blow on knots, and from the evil of an envier when he envies.';
+const NAS_EN='In the name of Allah, the Most Gracious, the Most Merciful.\nSay: I seek refuge in the Lord of mankind, the King of mankind, the God of mankind, from the evil of the retreating whisperer, who whispers into the hearts of mankind, from among jinn and mankind.';
+const BAQ_EN='The Messenger believes in what has been sent down to him from his Lord, and so do the believers. Each believes in Allah, His angels, His books and His messengers: "We make no distinction between any of His messengers." And they say: "We hear and we obey. Grant us Your forgiveness, our Lord; to You is the final return." Allah does not burden a soul beyond what it can bear. It gains what good it has earned and suffers for the wrong it has done. "Our Lord, do not take us to task if we forget or make a mistake. Our Lord, do not place on us a burden like the one You placed on those before us. Our Lord, do not burden us with more than we can bear. Pardon us, forgive us and have mercy on us. You are our Protector, so help us against the disbelieving people."';
+const TAHLIL_EN='There is no god but Allah alone, with no partner. His is the dominion and His is the praise, and He has power over all things.';
+const QULS_EN=IKH_EN+'\n\n'+FAL_EN+'\n\n'+NAS_EN;
+
+const commonEn=(m)=>[
+ {e:KURSI_EN,f:'Whoever says it in the morning is protected from the jinn until evening, and whoever says it in the evening is protected from them until morning.'},
+ {e:IKH_EN,f:'Whoever recites them three times in the morning and evening, they will suffice him against everything.'},
+ {e:FAL_EN},
+ {e:NAS_EN},
+ {e:m?'We have entered the morning, and all dominion belongs to Allah. Praise be to Allah. There is no god but Allah alone, with no partner; His is the dominion and His is the praise, and He has power over all things. My Lord, I ask You for the good of this day and the good of what follows it, and I seek refuge in You from the evil of this day and the evil of what follows it. My Lord, I seek refuge in You from laziness and the misery of old age. My Lord, I seek refuge in You from punishment in the Fire and punishment in the grave.'
+     :'We have entered the evening, and all dominion belongs to Allah. Praise be to Allah. There is no god but Allah alone, with no partner; His is the dominion and His is the praise, and He has power over all things. My Lord, I ask You for the good of this night and the good of what follows it, and I seek refuge in You from the evil of this night and the evil of what follows it. My Lord, I seek refuge in You from laziness and the misery of old age. My Lord, I seek refuge in You from punishment in the Fire and punishment in the grave.'},
+ {e:m?'O Allah, by You we enter the morning and by You we enter the evening, by You we live and by You we die, and to You is the resurrection.'
+     :'O Allah, by You we enter the evening and by You we enter the morning, by You we live and by You we die, and to You is the final return.'},
+ {e:'O Allah, You are my Lord; there is no god but You. You created me and I am Your servant, and I keep Your covenant and promise as best I can. I seek refuge in You from the evil of what I have done. I acknowledge Your favour upon me, and I acknowledge my sin, so forgive me, for none forgives sins but You.',f:'The master of seeking forgiveness: whoever says it with certainty and dies that day or that night enters Paradise.'},
+ {e:'O Allah, grant me well-being in my body. O Allah, grant me well-being in my hearing. O Allah, grant me well-being in my sight. There is no god but You. O Allah, I seek refuge in You from disbelief and poverty, and I seek refuge in You from the punishment of the grave. There is no god but You.'},
+ {e:'Allah is sufficient for me; there is no god but Him. In Him I put my trust, and He is the Lord of the Mighty Throne.',f:'Whoever says it seven times, Allah will suffice him in what concerns him of this world and the Hereafter.'},
+ {e:'O Allah, I ask You for pardon and well-being in this world and the Hereafter. O Allah, I ask You for pardon and well-being in my religion, my worldly life, my family and my wealth. O Allah, cover my faults and calm my fears. O Allah, protect me from in front of me and behind me, from my right and my left, and from above me, and I seek refuge in Your greatness from being taken unawares from beneath me.'},
+ {e:'In the name of Allah, with whose name nothing on earth or in the heavens can cause harm, and He is the All-Hearing, the All-Knowing.',f:'Whoever says it three times, nothing will harm him.'},
+ {e:'I am pleased with Allah as my Lord, with Islam as my religion, and with Muhammad, peace and blessings be upon him, as my Prophet.',f:'It is a right upon Allah to please him on the Day of Resurrection.'},
+ {e:'O Ever-Living, O Sustainer of all, by Your mercy I seek help: set right all my affairs, and do not leave me to myself even for the blink of an eye.'},
+ m?{e:'Glory be to Allah and praise be to Him, as many times as the number of His creation, as much as pleases Him, as heavy as the weight of His Throne, and as abundant as the ink of His words.'}
+  :{e:'I seek refuge in the perfect words of Allah from the evil of what He has created.',f:'Whoever says it in the evening will not be harmed by a sting that night.'},
+ {e:'Glory be to Allah and praise be to Him.',f:'No one will come on the Day of Resurrection with anything better, except someone who said the same or more.'},
+ {e:TAHLIL_EN},
+ {e:'I seek Allah\'s forgiveness and repent to Him.'},
+ {e:'O Allah, send blessings and peace upon our Prophet Muhammad.',f:'Whoever sends blessings on me ten times in the morning and ten times in the evening will receive my intercession on the Day of Resurrection.'}
+];
+
+const EN={
+ morning:{title:'Morning azkar',short:'Morning',items:commonEn(true)},
+ evening:{title:'Evening azkar',short:'Evening',items:commonEn(false)},
+ sleep:{title:'Before sleep',short:'Sleep',items:[
+  {e:'In Your name, my Lord, I lay down my side, and by You I raise it. If You take my soul, have mercy on it, and if You send it back, protect it as You protect Your righteous servants.'},
+  {e:'In Your name, O Allah, I die and I live.'},
+  {e:'O Allah, protect me from Your punishment on the day You resurrect Your servants.'},
+  {e:KURSI_EN,f:'A guardian from Allah will stay with you, and no devil will come near you until morning.'},
+  {e:QULS_EN,f:'Cup your hands, blow into them and recite these, then wipe over as much of your body as you can.'},
+  {e:BAQ_EN,f:'Whoever recites the last two verses of Al-Baqarah at night, they will suffice him.'},
+  {e:'Glory be to Allah.'},
+  {e:'Praise be to Allah.'},
+  {e:'Allah is the Greatest.'}
+ ]},
+ prayer:{title:'After prayer',short:'Prayer',items:[
+  {e:'I seek Allah\'s forgiveness.'},
+  {e:'O Allah, You are Peace and from You comes peace. Blessed are You, O Possessor of majesty and honour.'},
+  {e:TAHLIL_EN+' O Allah, none can withhold what You give, none can give what You withhold, and the wealth of the wealthy cannot benefit them against You.'},
+  {e:'Glory be to Allah.'},
+  {e:'Praise be to Allah.'},
+  {e:'Allah is the Greatest.'},
+  {e:TAHLIL_EN,f:'Completing the hundred: his sins are forgiven even if they are like the foam of the sea.'},
+  {e:KURSI_EN,f:'Whoever recites it after every prayer, nothing prevents him from entering Paradise except death.'},
+  {e:QULS_EN,f:'Recite them three times after the Fajr and Maghrib prayers.'},
+  {e:'O Allah, help me to remember You, to thank You, and to worship You well.'}
+ ]},
+ waking:{title:'Waking up',items:[
+  {e:'Praise be to Allah who gave us life after causing us to die, and to Him is the resurrection.'},
+  {e:'Praise be to Allah who gave health to my body, returned my soul to me, and allowed me to remember Him.'}
+ ]},
+ wudu:{title:'Wudu',items:[
+  {e:'In the name of Allah.',f:'Before wudu.'},
+  {e:'I bear witness that there is no god but Allah alone, with no partner, and I bear witness that Muhammad is His servant and Messenger.',f:'After wudu: the eight gates of Paradise are opened for him, to enter by whichever he wishes.'},
+  {e:'O Allah, make me among those who repent, and make me among those who purify themselves.'},
+  {e:'Glory be to You, O Allah, and praise be to You. I bear witness that there is no god but You. I seek Your forgiveness and repent to You.'}
+ ]},
+ mosque:{title:'The mosque',items:[
+  {e:'I seek refuge in Allah the Almighty, in His noble Face and His eternal authority, from Satan the outcast.',f:'When entering the mosque.'},
+  {e:'In the name of Allah, and blessings and peace be upon the Messenger of Allah. O Allah, open for me the gates of Your mercy.',f:'When entering the mosque.'},
+  {e:'In the name of Allah, and blessings and peace be upon the Messenger of Allah. O Allah, I ask You of Your bounty.',f:'When leaving the mosque.'}
+ ]},
+ home:{title:'Leaving and entering home',items:[
+  {e:'In the name of Allah, I put my trust in Allah, and there is no power and no strength except with Allah.',f:'When leaving home: it is said to him, "You are guided, sufficed and protected."'},
+  {e:'O Allah, I seek refuge in You from going astray or being led astray, from slipping or being made to slip, from wronging or being wronged, and from acting foolishly or being treated foolishly.',f:'When leaving home.'},
+  {e:'In the name of Allah we enter, in the name of Allah we leave, and upon our Lord we rely.',f:'When entering home, then greet your family.'}
+ ]},
+ food:{title:'Eating',items:[
+  {e:'In the name of Allah.',f:'Before eating. If you forget at the start, say: "Bismillahi awwalahu wa akhirahu" (in the name of Allah at its beginning and its end).'},
+  {e:'Praise be to Allah who fed me this and provided it for me, without any might or power from me.',f:'After eating: his previous sins are forgiven.'}
+ ]},
+ travel:{title:'Travel',items:[
+  {e:'Allah is the Greatest, Allah is the Greatest, Allah is the Greatest. Glory be to the One who has placed this at our service, for we could never have done so ourselves, and to our Lord we will surely return. O Allah, we ask You on this journey of ours for righteousness and piety, and for deeds that please You. O Allah, make this journey easy for us and shorten its distance for us. O Allah, You are the Companion on the journey and the Guardian of the family. O Allah, I seek refuge in You from the hardship of travel, from distressing sights, and from an evil return to my wealth and family.',f:'On returning, say the same and add: "Ayibuna, ta\'ibuna, \'abiduna, li-rabbina hamidun" (returning, repenting, worshipping, and praising our Lord).'}
+ ]}
+};
+SETS.forEach(s=>{const e=EN[s.id];s.en=e.title;s.short=e.short;s.items.forEach((it,i)=>{const x=e.items[i]||{};it.e=x.e||'';it.fe=x.f||'';it.se=srcEn(it.s);});});
+
+function srcEn(s){
+  const R=[['[البقرة: 255]','[Al-Baqarah 2:255]'],['[البقرة: 285–286]','[Al-Baqarah 2:285–286]'],['رواه ',''],['البخاري','al-Bukhari'],['مسلم','Muslim'],['أبو داود','Abu Dawud'],['الترمذي','al-Tirmidhi'],['النسائي',"al-Nasa'i"],['ابن ماجه','Ibn Majah'],['ابن السني','Ibn al-Sunni'],['أحمد','Ahmad'],['الحاكم','al-Hakim'],['الطبراني','al-Tabarani']];
+  let out=s;R.forEach(([a,b])=>{out=out.split(a).join(b);});
+  const parts=out.split(' — ');
+  const names=parts[parts.length-1].split(' و').map(x=>x.trim());
+  const list=names.length>1?names.slice(0,-1).join(', ')+' and '+names[names.length-1]:names[0];
+  parts[parts.length-1]='Reported by '+list;
+  return parts.join(' — ');
+}
+
+const L={
+ ar:{brandSub:'ذِكرٌ يُؤنِس القلب',back:'رجوع',fsBtn:'تكبير الخط',setBtn:'الإعدادات والتذكير',langBtn:'English',start:'ابدأ',search:'ابحث في الأذكار والأدعية',cats:'الأقسام',resetSet:'إعادة القسم',
+  langTitle:'اللغة',remTitle:'التذكير',remOn:'تفعيل التذكير',remM:'أذكار الصباح',remE:'أذكار المساء',allowNotif:'السماح بالإشعارات',
+  noteNative:'ستصلك الإشعارات في الأوقات المحددة حتى والتطبيق مغلق، بعد السماح بها.',noteWeb:'يظهر التذكير داخل التطبيق عند فتحه بعد الوقت المحدد إن لم تُتمّ الأذكار. إشعارات الجهاز في أوقات محددة متاحة في نسخة أندرويد.',
+  notifOk:'ستصلك الإشعارات في الأوقات المحددة حتى والتطبيق مغلق.',notifWebOk:'تم السماح بالإشعارات. ستصلك والتطبيق مفتوح.',notifNo:'لم يُسمح بالإشعارات، وسيظهر التذكير داخل التطبيق.',notifNone:'هذا المتصفح لا يدعم الإشعارات هنا، وسيظهر التذكير داخل التطبيق عند فتحه.',
+  fsTitle:'حجم خط الأذكار',fsS:'صغير',fsM:'متوسط',fsL:'كبير',fsXL:'أكبر',vib:'اهتزاز عند العدّ',about:'عن التطبيق',
+  aboutTxt:'نصوص الأذكار مأخوذة من الكتاب والسنة كما في كتب الأذكار المعروفة، مع ذكر المصدر لكل ذكر. يُنصح بمراجعتها مع مختص قبل النشر.',resetAll:'مسح تقدّم اليوم',
+  nav:'التنقل',navHome:'الرئيسية',navFavs:'المفضلة',navSet:'الإعدادات',favsT:'المفضلة',favsS:'الأذكار التي حفظتها',setT:'الإعدادات',setS:'اللغة والتذكير وحجم الخط',
+  count:n=>num(n)+' أذكار',doneToday:'أتممتها اليوم، تقبّل الله',now:'حان وقتها الآن',doneOf:(a,b)=>`أتممت ${num(a)} من ${num(b)} ذكرًا`,cont:'متابعة',begin:'ابدأ',finished:'تمّت',
+  virtue:'فضله: ',copy:'نسخ',favAdd:'إضافة للمفضلة',favDel:'إزالة من المفضلة',countLeft:n=>'عدّ، المتبقي '+num(n),doneMark:'تمّ',openSet:'فتح القسم',accepted:'تقبّل الله',doneSet:t=>`أتممت ${t} لهذا اليوم`,home:'الرئيسية',
+  favEmpty:'لم تضف أذكارًا بعد. اضغط على القلب بجانب أي ذكر لحفظه هنا.',noRes:'لا توجد نتائج',toastReset:'تمت إعادة القسم',added:'أُضيف إلى المفضلة',removed:'أُزيل من المفضلة',copied:'تم النسخ',copyFail:'تعذّر النسخ',cleared:'تم مسح تقدّم اليوم',
+  remind:'تذكير: ',timeFor:t=>'حان وقت '+t},
+ en:{brandSub:'Remembrance that comforts the heart',back:'Back',fsBtn:'Text size',setBtn:'Settings and reminders',langBtn:'العربية',start:'Start',search:'Search azkar and duas',cats:'Collections',resetSet:'Reset this collection',
+  langTitle:'Language',remTitle:'Reminders',remOn:'Turn on reminders',remM:'Morning azkar',remE:'Evening azkar',allowNotif:'Allow notifications',
+  noteNative:'You will get a notification at these times, even when the app is closed, once you allow notifications.',noteWeb:'The reminder shows inside the app when you open it after the set time, if you haven\'t finished. Timed device notifications are available in the Android version.',
+  notifOk:'You will get notifications at these times, even when the app is closed.',notifWebOk:'Notifications allowed. They arrive while the app is open.',notifNo:'Notifications weren\'t allowed; the reminder will show inside the app.',notifNone:'This browser doesn\'t support notifications here; the reminder will show inside the app when you open it.',
+  fsTitle:'Azkar text size',fsS:'Small',fsM:'Medium',fsL:'Large',fsXL:'Larger',vib:'Vibrate when counting',about:'About',
+  aboutTxt:'The azkar are from the Quran and the Sunnah as found in well-known azkar books, each with its source. The English is a translation of the meaning to help understanding; recite the Arabic.',resetAll:'Clear today\'s progress',
+  nav:'Navigation',navHome:'Home',navFavs:'Favorites',navSet:'Settings',favsT:'Favorites',favsS:'The azkar you saved',setT:'Settings',setS:'Language, reminders and text size',
+  count:n=>n+(n===1?' dhikr':' azkar'),doneToday:'Done for today, may Allah accept it',now:'It\'s time for these now',doneOf:(a,b)=>`${a} of ${b} done`,cont:'Continue',begin:'Start',finished:'Done',
+  virtue:'Virtue: ',copy:'Copy',favAdd:'Add to favorites',favDel:'Remove from favorites',countLeft:n=>'Count, '+n+' left',doneMark:'Done',openSet:'Open collection',accepted:'May Allah accept it',doneSet:t=>`You've finished “${t}” for today`,home:'Home',
+  favEmpty:'No favorites yet. Tap the heart next to any dhikr to save it here.',noRes:'No results',toastReset:'Collection reset',added:'Added to favorites',removed:'Removed from favorites',copied:'Copied',copyFail:'Couldn\'t copy',cleared:'Today\'s progress cleared',
+  remind:'Reminder: ',timeFor:t=>'Time for '+t.toLowerCase()}
+};
 const NA=window.UnsAndroid||null;
-const syncRem=()=>{try{NA&&NA.scheduleReminders(!!S.rem.on,S.rem.m,S.rem.e);}catch(e){}};
 const $=(i)=>document.getElementById(i);
-const AR=(x)=>String(x).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const esc=(s)=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const norm=(s)=>s.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+const norm=(s)=>s.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase();
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();};
 const ico=(p)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p}"/></svg>`;
 
-let S={day:today(),c:{},fav:[],fs:'24px',vib:true,rem:{on:false,m:'06:00',e:'17:00'},seen:{}};
+let S={day:today(),c:{},fav:[],fs:'24px',vib:true,rem:{on:false,m:'06:00',e:'17:00'},seen:{},lang:null};
 try{const o=JSON.parse(localStorage.getItem('uns')||'null');if(o)S=Object.assign(S,o);}catch(e){}
+if(!S.lang)S.lang=(navigator.language||'ar').toLowerCase().startsWith('ar')?'ar':'en';
 if(S.day!==today()){S.day=today();S.c={};S.seen={};}
 const save=()=>{try{localStorage.setItem('uns',JSON.stringify(S));}catch(e){}};
+const EN_MODE=()=>S.lang==='en';
+const T=(k,...a)=>{const v=L[S.lang][k];return typeof v==='function'?v(...a):v;};
+const num=(x)=>EN_MODE()?String(x):String(x).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const title=(s)=>EN_MODE()?s.en:s.title;
+const shortT=(s)=>EN_MODE()?(s.short||s.en):s.title.replace('أذكار ','').replace('بعد الصلاة','الصلاة');
+const syncRem=()=>{try{if(NA){if(NA.setLanguage)NA.setLanguage(S.lang);NA.scheduleReminders(!!S.rem.on,S.rem.m,S.rem.e);}}catch(e){}};
 
 const get=(sid,i)=>(S.c[sid]&&S.c[sid][i])||0;
 const setProg=(sid)=>{const set=SETS.find(x=>x.id===sid);let done=0;set.items.forEach((it,i)=>{if(get(sid,i)>=it.n)done++;});return{done,total:set.items.length};};
 
 let view='home',cur=null,stack=[];
-const titles={home:['أنس المسلم','ذِكرٌ يُؤنِس القلب'],favs:['المفضلة','الأذكار التي حفظتها'],settings:['الإعدادات','التذكير وحجم الخط']};
+
+function applyLang(){
+  const h=document.documentElement;h.lang=S.lang;h.dir=EN_MODE()?'ltr':'rtl';
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T(e.dataset.t));
+  document.querySelectorAll('[data-ta]').forEach(e=>e.setAttribute('aria-label',T(e.dataset.ta)));
+  document.querySelectorAll('[data-tp]').forEach(e=>e.setAttribute('placeholder',T(e.dataset.tp)));
+  $('notifNote').textContent=T(NA?'noteNative':'noteWeb');
+  document.querySelectorAll('#langRow button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===S.lang));
+}
+function setLang(l){S.lang=l;save();syncRem();applyLang();show(view,cur,false);if($('q').value)search($('q').value);checkRem();}
 
 function show(v,sid,push=true){
   if(push&&view!==v)stack.push([view,cur]);
@@ -291,32 +441,37 @@ function show(v,sid,push=true){
   $('back').classList.toggle('hidden',v==='home');
   $('fsBtn').classList.toggle('hidden',v!=='reader');
   $('setBtn').classList.toggle('hidden',v!=='home');
-  const h=$('title');
-  if(v==='reader'){const s=SETS.find(x=>x.id===sid);h.textContent=s.title;$('sub').textContent=AR(s.items.length)+' أذكار';h.style.fontFamily="'IBM Plex Sans Arabic',sans-serif";h.style.fontSize='24px';h.style.color='var(--ink)';renderReader();}
-  else{h.textContent=titles[v][0];$('sub').textContent=titles[v][1];const brand=v==='home';h.style.fontFamily=brand?'':"'IBM Plex Sans Arabic',sans-serif";h.style.fontSize=brand?'':'24px';h.style.color=brand?'':'var(--ink)';}
+  $('langBtn').classList.toggle('hidden',v!=='home');
+  const h=$('title'),brand=v==='home';
+  h.classList.toggle('plain',!brand);
+  if(v==='reader'){const s=SETS.find(x=>x.id===sid);h.textContent=title(s);$('sub').textContent=T('count',s.items.length);renderReader();}
+  else if(brand){h.textContent='أنس المسلم';$('sub').textContent=T('brandSub');}
+  else{h.textContent=T(v==='favs'?'favsT':'setT');$('sub').textContent=T(v==='favs'?'favsS':'setS');}
   if(v==='home')renderHome();if(v==='favs')renderFavs();if(v==='settings')renderSettings();
   window.scrollTo(0,0);
 }
 
 function renderHome(){
-  const h=new Date().getHours();
-  const sid=h>=3&&h<12?'morning':h>=12&&h<21?'evening':'sleep';
+  const hr=new Date().getHours();
+  const sid=hr>=3&&hr<12?'morning':hr>=12&&hr<21?'evening':'sleep';
   const set=SETS.find(x=>x.id===sid),p=setProg(sid),pct=Math.round(p.done/p.total*100);
-  $('hero').innerHTML=`<span class="chip">${p.done===p.total?'أتممتها اليوم، تقبّل الله':'حان وقتها الآن'}</span><h2>${set.title}</h2><p>أتممت ${AR(p.done)} من ${AR(p.total)} ذكرًا</p><div class="bar"><i style="width:${pct}%"></i></div><button class="btn light" data-open="${sid}">${p.done?'متابعة':'ابدأ'}</button>`;
-  $('quick').innerHTML=SETS.slice(0,4).map(s=>{const p=setProg(s.id),ok=p.done===p.total;return `<button class="q${ok?' done':''}" data-open="${s.id}"><span>${ico(s.icon)}</span>${s.title.replace('أذكار ','').replace('بعد الصلاة','الصلاة')}<em>${ok?'تمّت':AR(p.done)+'/'+AR(p.total)}</em></button>`;}).join('');
-  $('cats').innerHTML=SETS.map((s,i)=>{const p=setProg(s.id),ok=p.done===p.total;return `<button class="row" data-open="${s.id}"><span class="n">${AR(i+1)}</span><span class="t">${s.title}</span><span class="p${ok?' ok':''}">${ok?'تمّت':p.done?AR(p.done)+'/'+AR(p.total):''}</span></button>`;}).join('');
+  $('hero').innerHTML=`<span class="chip">${T(p.done===p.total?'doneToday':'now')}</span><h2>${esc(title(set))}</h2><p>${T('doneOf',p.done,p.total)}</p><div class="bar"><i style="width:${pct}%"></i></div><button class="btn light" data-open="${sid}">${T(p.done?'cont':'begin')}</button>`;
+  $('quick').innerHTML=SETS.slice(0,4).map(s=>{const p=setProg(s.id),ok=p.done===p.total;return `<button class="q${ok?' done':''}" data-open="${s.id}"><span>${ico(s.icon)}</span>${esc(shortT(s))}<em>${ok?T('finished'):num(p.done)+'/'+num(p.total)}</em></button>`;}).join('');
+  $('cats').innerHTML=SETS.map((s,i)=>{const p=setProg(s.id),ok=p.done===p.total;return `<button class="row" data-open="${s.id}"><span class="n">${num(i+1)}</span><span class="t">${esc(title(s))}</span><span class="p${ok?' ok':''}">${ok?T('finished'):p.done?num(p.done)+'/'+num(p.total):''}</span></button>`;}).join('');
 }
 
 const HEART='M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z';
 function cardHTML(sid,i,it,withCounter=true){
-  const c=get(sid,i),fin=c>=it.n,k=sid+':'+i,fav=S.fav.includes(k);
+  const c=get(sid,i),fin=c>=it.n,k=sid+':'+i,fav=S.fav.includes(k),en=EN_MODE();
+  const f=en?it.fe:it.f;
   return `<article class="card${fin?' fin':''}" id="c-${sid}-${i}" data-sid="${sid}" data-i="${i}">
-  <p class="txt" data-tap="1">${esc(it.t)}</p>
-  ${it.f?`<div class="fadl"><b>فضله: </b>${esc(it.f)}</div>`:''}
-  <div class="foot"><span class="src">${esc(it.s)}</span>
-  <button class="sm" data-copy aria-label="نسخ">${ico('M9 9h12v12H9zM5 15V5a2 2 0 0 1 2-2h8')}</button>
-  <button class="sm${fav?' on':''}" data-fav aria-label="${fav?'إزالة من المفضلة':'إضافة للمفضلة'}" aria-pressed="${fav}">${ico(HEART)}</button>
-  ${withCounter?`<button class="cnt" data-tap="1" aria-label="عدّ، المتبقي ${it.n-Math.min(c,it.n)}">${fin?'✓':AR(it.n-c)}<small>${fin?'تمّ':'/ '+AR(it.n)}</small></button>`:`<button class="btn ghost" data-open="${sid}" style="height:40px;font-size:13px">فتح القسم</button>`}
+  <p class="txt" dir="rtl" lang="ar" data-tap="1">${esc(it.t)}</p>
+  ${en&&it.e?`<p class="mean" data-tap="1">${esc(it.e)}</p>`:''}
+  ${f?`<div class="fadl"><b>${T('virtue')}</b>${esc(f)}</div>`:''}
+  <div class="foot"><span class="src">${esc(en?it.se:it.s)}</span>
+  <button class="sm" data-copy aria-label="${T('copy')}">${ico('M9 9h12v12H9zM5 15V5a2 2 0 0 1 2-2h8')}</button>
+  <button class="sm${fav?' on':''}" data-fav aria-label="${T(fav?'favDel':'favAdd')}" aria-pressed="${fav}">${ico(HEART)}</button>
+  ${withCounter?`<button class="cnt" data-tap="1" aria-label="${T('countLeft',it.n-Math.min(c,it.n))}">${fin?'✓':num(it.n-c)}<small>${fin?T('doneMark'):'/ '+num(it.n)}</small></button>`:`<button class="btn ghost" data-open="${sid}" style="height:40px;font-size:13px">${T('openSet')}</button>`}
   </div></article>`;
 }
 
@@ -324,7 +479,7 @@ function renderReader(){
   const set=SETS.find(x=>x.id===cur);
   const first=set.items.findIndex((it,i)=>get(cur,i)<it.n);
   let html=set.items.map((it,i)=>cardHTML(cur,i,it)).join('');
-  html+=`<div class="donebox ${first===-1?'':'hidden'}" id="donebox"><strong>تقبّل الله</strong><span>أتممت ${set.title} لهذا اليوم</span><div class="row2"><button class="btn sol" data-home>الرئيسية</button><button class="btn ghost" data-reset>إعادة القسم</button></div></div>`;
+  html+=`<div class="donebox ${first===-1?'':'hidden'}" id="donebox"><strong>${T('accepted')}</strong><span>${esc(T('doneSet',title(set)))}</span><div class="row2"><button class="btn sol" data-home>${T('home')}</button><button class="btn ghost" data-reset>${T('resetSet')}</button></div></div>`;
   $('cards').innerHTML=html;
   markCur();updProg();
 }
@@ -334,7 +489,7 @@ function markCur(){
   $('donebox').classList.toggle('hidden',first!==-1);
   return first;
 }
-function updProg(){const p=setProg(cur);$('progTxt').textContent=AR(p.done)+' / '+AR(p.total);$('progBar').style.width=(p.done/p.total*100)+'%';}
+function updProg(){const p=setProg(cur);$('progTxt').textContent=num(p.done)+' / '+num(p.total);$('progBar').style.width=(p.done/p.total*100)+'%';}
 
 function tap(sid,i){
   const set=SETS.find(x=>x.id===sid),it=set.items[i];
@@ -348,20 +503,21 @@ function tap(sid,i){
 
 function renderFavs(){
   const list=S.fav.map(k=>{const [sid,i]=k.split(':');const s=SETS.find(x=>x.id===sid);return s&&s.items[+i]?cardHTML(sid,+i,s.items[+i],false):'';}).join('');
-  $('favList').innerHTML=list||'<p class="empty">لم تضف أذكارًا بعد. اضغط على القلب بجانب أي ذكر لحفظه هنا.</p>';
+  $('favList').innerHTML=list||`<p class="empty">${T('favEmpty')}</p>`;
 }
 
 function renderSettings(){
   $('remOn').checked=S.rem.on;$('remM').value=S.rem.m;$('remE').value=S.rem.e;$('vib').checked=S.vib;
   document.querySelectorAll('#fsrow button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fs===S.fs));
+  document.querySelectorAll('#langRow button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===S.lang));
 }
 
 function search(q){
   const nq=norm(q.trim());const on=nq.length>1;
   $('homeMain').classList.toggle('hidden',on);$('results').classList.toggle('hidden',!on);
   if(!on)return;
-  const out=[];SETS.forEach(s=>s.items.forEach((it,i)=>{if(norm(it.t).includes(nq)||norm(s.title).includes(nq))out.push(cardHTML(s.id,i,it,false));}));
-  $('results').innerHTML=out.slice(0,40).join('')||'<p class="empty">لا توجد نتائج</p>';
+  const out=[];SETS.forEach(s=>s.items.forEach((it,i)=>{if(norm(it.t).includes(nq)||norm(s.title).includes(nq)||(it.e||'').toLowerCase().includes(nq)||s.en.toLowerCase().includes(nq))out.push(cardHTML(s.id,i,it,false));}));
+  $('results').innerHTML=out.slice(0,40).join('')||`<p class="empty">${T('noRes')}</p>`;
 }
 
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1600);}
@@ -371,14 +527,16 @@ document.addEventListener('click',e=>{
   const card=b.closest('.card');
   if(b.dataset.open){show('reader',b.dataset.open);return;}
   if(b.dataset.go){stack=[];show(b.dataset.go,null,false);return;}
+  if(b.dataset.lang){setLang(b.dataset.lang);return;}
   if(b.hasAttribute('data-home')){stack=[];show('home',null,false);return;}
-  if(b.hasAttribute('data-reset')||b.id==='resetSet'){S.c[cur]={};save();renderReader();window.scrollTo(0,0);toast('تمت إعادة القسم');return;}
+  if(b.hasAttribute('data-reset')||b.id==='resetSet'){S.c[cur]={};save();renderReader();window.scrollTo(0,0);toast(T('toastReset'));return;}
   if(card&&b.dataset.tap&&view==='reader'){if(window.getSelection&&String(window.getSelection()).length&&b.tagName!=='BUTTON')return;tap(card.dataset.sid,+card.dataset.i);return;}
-  if(card&&b.hasAttribute('data-fav')){const k=card.dataset.sid+':'+card.dataset.i;const ix=S.fav.indexOf(k);ix>=0?S.fav.splice(ix,1):S.fav.push(k);save();const s=SETS.find(x=>x.id===card.dataset.sid);card.outerHTML=cardHTML(card.dataset.sid,+card.dataset.i,s.items[+card.dataset.i],view==='reader');toast(ix>=0?'أُزيل من المفضلة':'أُضيف إلى المفضلة');if(view==='favs')renderFavs();return;}
-  if(card&&b.hasAttribute('data-copy')){const s=SETS.find(x=>x.id===card.dataset.sid);const it=s.items[+card.dataset.i];const txt=it.t+'\n('+it.s+')';if(NA){NA.copy(txt);toast('تم النسخ');}else try{navigator.clipboard.writeText(txt).then(()=>toast('تم النسخ'),()=>toast('تعذّر النسخ'));}catch(err){toast('تعذّر النسخ');}return;}
+  if(card&&b.hasAttribute('data-fav')){const k=card.dataset.sid+':'+card.dataset.i;const ix=S.fav.indexOf(k);ix>=0?S.fav.splice(ix,1):S.fav.push(k);save();const s=SETS.find(x=>x.id===card.dataset.sid);card.outerHTML=cardHTML(card.dataset.sid,+card.dataset.i,s.items[+card.dataset.i],view==='reader');toast(T(ix>=0?'removed':'added'));if(view==='favs')renderFavs();return;}
+  if(card&&b.hasAttribute('data-copy')){const s=SETS.find(x=>x.id===card.dataset.sid);const it=s.items[+card.dataset.i];const txt=it.t+(EN_MODE()&&it.e?'\n\n'+it.e:'')+'\n('+(EN_MODE()?it.se:it.s)+')';if(NA){NA.copy(txt);toast(T('copied'));}else try{navigator.clipboard.writeText(txt).then(()=>toast(T('copied')),()=>toast(T('copyFail')));}catch(err){toast(T('copyFail'));}return;}
 });
 $('back').onclick=()=>{const p=stack.pop();p?show(p[0],p[1],false):show('home',null,false);};
 $('setBtn').onclick=()=>show('settings');
+$('langBtn').onclick=()=>setLang(EN_MODE()?'ar':'en');
 $('fsBtn').onclick=()=>{const o=['20px','24px','29px','34px'];S.fs=o[(o.indexOf(S.fs)+1)%o.length];applyFs();save();};
 const applyFs=()=>document.documentElement.style.setProperty('--fs',S.fs);
 $('fsrow').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.fs=b.dataset.fs;applyFs();save();renderSettings();};
@@ -386,11 +544,11 @@ $('vib').onchange=e=>{S.vib=e.target.checked;save();};
 $('remOn').onchange=e=>{S.rem.on=e.target.checked;save();syncRem();checkRem();if(S.rem.on&&NA)NA.requestNotificationPermission();};
 $('remM').onchange=e=>{S.rem.m=e.target.value;S.seen={};save();syncRem();checkRem();};
 $('remE').onchange=e=>{S.rem.e=e.target.value;S.seen={};save();syncRem();checkRem();};
-$('resetAll').onclick=()=>{S.c={};S.seen={};save();toast('تم مسح تقدّم اليوم');};
+$('resetAll').onclick=()=>{S.c={};S.seen={};save();toast(T('cleared'));};
 $('notifBtn').onclick=async()=>{
-  if(NA){NA.requestNotificationPermission();$('notifNote').textContent='ستصلك الإشعارات في الأوقات المحددة حتى والتطبيق مغلق.';return;}
-  try{if(!('Notification' in window))throw 0;const r=await Notification.requestPermission();$('notifNote').textContent=r==='granted'?'تم السماح بالإشعارات. ستصلك والتطبيق مفتوح.':'لم يُسمح بالإشعارات، وسيظهر التذكير داخل التطبيق.';}
-  catch(err){$('notifNote').textContent='هذا المتصفح لا يدعم الإشعارات هنا، وسيظهر التذكير داخل التطبيق عند فتحه.';}
+  if(NA){NA.requestNotificationPermission();$('notifNote').textContent=T('notifOk');return;}
+  try{if(!('Notification' in window))throw 0;const r=await Notification.requestPermission();$('notifNote').textContent=T(r==='granted'?'notifWebOk':'notifNo');}
+  catch(err){$('notifNote').textContent=T('notifNone');}
 };
 $('q').oninput=e=>search(e.target.value);
 $('bannerGo').onclick=()=>{$('banner').classList.add('hidden');show('reader',$('bannerGo').dataset.sid);};
@@ -405,14 +563,14 @@ function checkRem(){
   else if(now>=mins(S.rem.m)){const p=setProg('morning');if(p.done<p.total)due='morning';}
   if(!due){b.classList.add('hidden');return;}
   const s=SETS.find(x=>x.id===due);
-  $('bannerTxt').innerHTML=`تذكير: <b>${s.title}</b>`;$('bannerGo').dataset.sid=due;b.classList.remove('hidden');
-  if(!S.seen[due]){S.seen[due]=1;save();try{if(!NA&&window.Notification&&Notification.permission==='granted')new Notification('أنس المسلم',{body:'حان وقت '+s.title});}catch(e){}}
+  $('bannerTxt').innerHTML=`${T('remind')}<b>${esc(title(s))}</b>`;$('bannerGo').dataset.sid=due;b.classList.remove('hidden');
+  if(!S.seen[due]){S.seen[due]=1;save();try{if(!NA&&window.Notification&&Notification.permission==='granted')new Notification(EN_MODE()?'Uns Al Muslim':'أنس المسلم',{body:T('timeFor',title(s))});}catch(e){}}
 }
 
-if(NA)$('notifNote').textContent='ستصلك الإشعارات في الأوقات المحددة حتى والتطبيق مغلق، بعد السماح بها.';
 window.unsBack=()=>{if(view==='home'){if($('q').value){$('q').value='';search('');return true;}return false;}$('back').click();return true;};
 const _o=new URLSearchParams(location.search).get('open');
-applyFs();show('home',null,false);syncRem();checkRem();if(_o&&SETS.some(x=>x.id===_o))show('reader',_o);setInterval(()=>{checkRem();if(view==='home'&&!$('q').value)renderHome();},60000);
+applyLang();applyFs();show('home',null,false);syncRem();checkRem();if(_o&&SETS.some(x=>x.id===_o))show('reader',_o);
+setInterval(()=>{checkRem();if(view==='home'&&!$('q').value)renderHome();},60000);
 }
 </script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>

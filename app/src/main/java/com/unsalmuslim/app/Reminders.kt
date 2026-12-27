@@ -18,6 +18,14 @@ object Reminders {
             .putBoolean("on", on).putString("m", morning).putString("e", evening).apply()
     }
 
+    fun saveLanguage(ctx: Context, lang: String) {
+        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+            .putString("lang", if (lang == "en") "en" else "ar").apply()
+    }
+
+    fun isEnglish(ctx: Context): Boolean =
+        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("lang", "ar") == "en"
+
     fun scheduleAll(ctx: Context) {
         val p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val on = p.getBoolean("on", false)
@@ -55,7 +63,7 @@ object Reminders {
         val nm = ctx.getSystemService(NotificationManager::class.java)
         if (nm.getNotificationChannel(CHANNEL) == null) {
             nm.createNotificationChannel(
-                NotificationChannel(CHANNEL, ctx.getString(R.string.channel_name), NotificationManager.IMPORTANCE_DEFAULT)
+                NotificationChannel(CHANNEL, if (isEnglish(ctx)) "Azkar reminders" else ctx.getString(R.string.channel_name), NotificationManager.IMPORTANCE_DEFAULT)
             )
         }
     }

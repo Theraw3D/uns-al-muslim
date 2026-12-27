@@ -19,6 +19,11 @@ class UnsBridge(private val activity: MainActivity) {
     }
 
     @JavascriptInterface
+    fun setLanguage(lang: String) {
+        Reminders.saveLanguage(activity, lang)
+    }
+
+    @JavascriptInterface
     fun requestNotificationPermission() {
         activity.runOnUiThread { activity.askNotificationPermission() }
     }

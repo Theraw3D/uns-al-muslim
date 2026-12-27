@@ -11,7 +11,14 @@ class ReminderReceiver : BroadcastReceiver() {
     override fun onReceive(ctx: Context, intent: Intent) {
         val set = intent.getStringExtra(Reminders.EXTRA_SET) ?: "morning"
         Reminders.ensureChannel(ctx)
-        val title = if (set == "morning") "حان وقت أذكار الصباح" else "حان وقت أذكار المساء"
+        val en = Reminders.isEnglish(ctx)
+        val title = when {
+            en && set == "morning" -> "Time for the morning azkar"
+            en -> "Time for the evening azkar"
+            set == "morning" -> "حان وقت أذكار الصباح"
+            else -> "حان وقت أذكار المساء"
+        }
+        val body = if (en) "Remembrance that comforts the heart. Tap to start." else "ذِكرٌ يُؤنِس القلب — اضغط للبدء"
         val open = PendingIntent.getActivity(
             ctx, if (set == "morning") 11 else 12,
             Intent(ctx, MainActivity::class.java)
@@ -23,7 +30,7 @@ class ReminderReceiver : BroadcastReceiver() {
             .setSmallIcon(R.drawable.ic_stat_uns)
             .setColor(0xFF1B3B3C.toInt())
             .setContentTitle(title)
-            .setContentText("ذِكرٌ يُؤنِس القلب — اضغط للبدء")
+            .setContentText(body)
             .setContentIntent(open)
             .setAutoCancel(true)
             .build()
