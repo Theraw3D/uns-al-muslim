@@ -4,6 +4,8 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.media.AudioAttributes
+import android.media.AudioManager
+import android.media.Ringtone
 import android.media.MediaPlayer
 import android.media.RingtoneManager
 import android.os.Build
@@ -31,10 +33,20 @@ class UnsBridge(private val activity: MainActivity) {
         Reminders.saveSound(activity, sound)
     }
 
+    // Kept as fields: a player that nothing refers to can be discarded before it plays.
+    private var player: MediaPlayer? = null
+    private var ringtone: Ringtone? = null
+
+    /** Plays the chosen reminder sound. Returns "muted" when the phone would not play it. */
     @JavascriptInterface
-    fun previewSound(sound: String) {
+    fun previewSound(sound: String): String {
+        val am = activity.getSystemService(Context.AUDIO_SERVICE) as AudioManager
+        val muted = sound != "silent" && (am.ringerMode != AudioManager.RINGER_MODE_NORMAL ||
+            am.getStreamVolume(AudioManager.STREAM_NOTIFICATION) == 0)
         activity.runOnUiThread {
             try {
+                player?.release(); player = null
+                ringtone?.stop(); ringtone = null
                 when (sound) {
                     "silent" -> vibrate(250)
                     "chime", "beep" -> {
@@ -42,16 +54,23 @@ class UnsBridge(private val activity: MainActivity) {
                         mp.setAudioAttributes(AudioAttributes.Builder()
                             .setUsage(AudioAttributes.USAGE_NOTIFICATION)
                             .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build())
-                        mp.setDataSource(activity, Reminders.soundUri(activity, sound)!!)
-                        mp.setOnCompletionListener { it.release() }
-                        mp.setOnPreparedListener { it.start() }
-                        mp.prepareAsync()
+                        val afd = activity.resources.openRawResourceFd(if (sound == "chime") R.raw.chime else R.raw.beep)
+                        mp.setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
+                        afd.close()
+                        mp.setOnCompletionListener { it.release(); if (player === it) player = null }
+                        mp.prepare()
+                        mp.start()
+                        player = mp
                     }
-                    else -> RingtoneManager.getRingtone(activity,
-                        RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION))?.play()
+                    else -> {
+                        val uri = RingtoneManager.getActualDefaultRingtoneUri(activity, RingtoneManager.TYPE_NOTIFICATION)
+                            ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
+                        ringtone = RingtoneManager.getRingtone(activity, uri)?.also { it.play() }
+                    }
                 }
             } catch (_: Exception) { }
         }
+        return if (muted) "muted" else "ok"
     }
 
     @JavascriptInterface

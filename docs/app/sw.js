@@ -1,5 +1,5 @@
 // Uns Al Muslim — offline cache. Change VERSION whenever app files change.
-const VERSION = 'uns-v1.1.2';
+const VERSION = 'uns-v1.1.3';
 const FILES = [
   './', './index.html', './manifest.webmanifest',
   './apple-touch-icon.png', './icon-192.png', './icon-512.png',

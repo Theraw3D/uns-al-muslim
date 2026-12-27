@@ -48,6 +48,8 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:var(--sat);ba
 .top small{color:var(--mute);font-size:13px}
 .ib{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;flex:none}
 .ib svg{width:21px;height:21px}
+.sechead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px}.sechead h3{margin:0}
+.row.mine{border-color:var(--cretan);background:var(--teal)}.row.mine .n{background:var(--bg);color:var(--gold)}.row.mine .n svg{width:18px;height:18px}
 .lb{height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--cretan);background:var(--teal);color:var(--ink);font-weight:600;font-size:14px;flex:none}
 html[dir=ltr] #back svg{transform:scaleX(-1)}
 html[lang=en] .donebox strong{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-size:26px}
@@ -96,7 +98,7 @@ h3{margin:4px 0 0;font-size:18px}
   <div id="homeMain">
     <section class="hero" id="hero"></section>
     <div class="quick" id="quick" style="margin-top:16px"></div>
-    <h3 style="margin-top:18px" data-t="cats">الأقسام</h3>
+    <div class="sechead"><h3 data-t="cats">الأقسام</h3><button class="lb" type="button" id="addHome">+ <span data-t="addHome">إضافة ذكر</span></button></div>
     <div class="list" id="cats" style="margin-top:10px"></div>
   </div>
   <div class="list hidden" id="results"></div>
@@ -179,7 +181,7 @@ h3{margin:4px 0 0;font-size:18px}
 .nav button{border:0;background:none;color:#8E8875;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11.5px;font-weight:600}
 .nav button svg{width:23px;height:23px}
 .nav button[aria-current=page]{color:var(--sol)}
-.toast{position:fixed;bottom:calc(88px + var(--sab));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:12px;font-size:14px;font-weight:600;z-index:20;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast{max-width:calc(100% - 40px);text-align:center;position:fixed;bottom:calc(88px + var(--sab));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:12px;font-size:14px;font-weight:600;z-index:20;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.show{opacity:1}
 </style>
 <nav class="nav" aria-label="التنقل" data-ta="nav"><div>
@@ -190,6 +192,7 @@ h3{margin:4px 0 0;font-size:18px}
 <style>
 .addbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:16px;border:1px dashed var(--cretan);background:var(--teal);color:var(--ink);font-weight:700;font-size:15px}
 .addbtn svg{width:20px;height:20px}
+.addbtn.small{min-height:46px;font-size:14px;font-weight:600;background:transparent;color:var(--sol)}
 .badge{font-size:11.5px;color:var(--gold);border:1px solid var(--covert);padding:2px 8px;border-radius:99px}
 .src.empty{border:0;padding:0}
 .fsrow.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -431,7 +434,7 @@ const L={
   myTitle:'أذكاري',myShort:'أذكاري',add:'إضافة ذكر',myEmpty:'أضف أدعيتك وأذكارك الخاصة، واختر عدد المرات لكل منها.',edit:'تعديل',newTitle:'ذكر جديد',editTitle:'تعديل الذكر',countTitle:'عدد المرات',
   fText:'نص الذكر أو الدعاء',fCount:'عدد المرات',fMean:'المعنى أو الترجمة (اختياري)',fNote:'ملاحظة أو مصدر (اختياري)',save:'حفظ',cancel:'إلغاء',del:'حذف',delSure:'اضغط مرة أخرى للحذف',
   restore:n=>'استعادة العدد الأصلي ('+num(n)+')',defNote:n=>'العدد الوارد: '+num(n)+'. يمكنك تغييره لنفسك.',needText:'اكتب نص الذكر أولًا',saved:'تم الحفظ',deleted:'تم الحذف',changed:'عدد معدّل',less:'إنقاص',more:'زيادة',
-  soundTitle:'صوت التذكير',sDefault:'نغمة الهاتف',sChime:'رنين هادئ',sBeep:'صفارة',sSilent:'صامت مع اهتزاز',soundTest:'تجربة الصوت'},
+  soundTitle:'صوت التذكير',sDefault:'نغمة الهاتف',sChime:'رنين هادئ',sBeep:'صفارة',sSilent:'صامت مع اهتزاز',soundTest:'تجربة الصوت',muted:'هاتفك على الوضع الصامت أو الاهتزاز، أو صوت الإشعارات منخفض جدًا. ارفع صوت الإشعارات لتسمع التذكير.',addHome:'إضافة ذكر',addHere:'إضافة ذكر هنا',byYou:'من إضافتك'},
  en:{brandSub:'Remembrance that comforts the heart',back:'Back',fsBtn:'Text size',setBtn:'Settings and reminders',langBtn:'العربية',start:'Start',search:'Search azkar and duas',cats:'Collections',resetSet:'Reset this collection',
   langTitle:'Language',remTitle:'Reminders',remOn:'Turn on reminders',remM:'Morning azkar',remE:'Evening azkar',allowNotif:'Allow notifications',
   noteNative:'You will get a notification at these times, even when the app is closed, once you allow notifications.',noteWeb:'The reminder shows inside the app when you open it after the set time, if you haven\'t finished. Timed device notifications are available in the Android version.',
@@ -446,7 +449,7 @@ const L={
   myTitle:'My azkar',myShort:'Mine',add:'Add a dua',myEmpty:'Add your own duas and azkar, and choose how many times for each.',edit:'Edit',newTitle:'New dua',editTitle:'Edit dua',countTitle:'Number of times',
   fText:'Text of the dua or dhikr',fCount:'How many times',fMean:'Meaning or translation (optional)',fNote:'Note or source (optional)',save:'Save',cancel:'Cancel',del:'Delete',delSure:'Tap again to delete',
   restore:n=>'Restore original count ('+n+')',defNote:n=>'The original count is '+n+'. You can change it for yourself.',needText:'Write the text first',saved:'Saved',deleted:'Deleted',changed:'Custom count',less:'Fewer',more:'More',
-  soundTitle:'Reminder sound',sDefault:'Phone sound',sChime:'Gentle chime',sBeep:'Beep',sSilent:'Silent, vibrate',soundTest:'Play sound'}
+  soundTitle:'Reminder sound',sDefault:'Phone sound',sChime:'Gentle chime',sBeep:'Beep',sSilent:'Silent, vibrate',soundTest:'Play sound',muted:'Your phone is on silent or vibrate, or the notification volume is very low. Turn up the notification volume to hear reminders.',addHome:'Add a dua',addHere:'Add a dua here',byYou:'Added by you'}
 };
 const NA=window.UnsAndroid||null;
 const $=(i)=>document.getElementById(i);
@@ -462,7 +465,7 @@ if(S.day!==today()){S.day=today();S.c={};S.seen={};}
 if(!Array.isArray(S.custom))S.custom=[];if(!S.ov||typeof S.ov!=='object')S.ov={};
 const PEN='M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4';
 SETS.push({id:'custom',title:'أذكاري',en:'My azkar',short:'Mine',icon:PEN,items:[]});
-const refreshCustom=()=>{SETS.find(x=>x.id==='custom').items=S.custom.map(c=>({t:c.t,n:c.n,s:c.note||'',se:c.note||'',e:c.e||'',f:'',fe:'',cid:c.id,mine:1}));};
+const refreshCustom=()=>{SETS.forEach(x=>{x.items=x.items.filter(it=>!it.mine);});S.custom.forEach(c=>{const set=SETS.find(x=>x.id===(c.set||'custom'))||SETS.find(x=>x.id==='custom');set.items.push({t:c.t,n:c.n,s:c.note||'',se:c.note||'',e:c.e||'',f:'',fe:'',cid:c.id,mine:1});});};
 refreshCustom();
 const save=()=>{try{localStorage.setItem('uns',JSON.stringify(S));}catch(e){}};
 const EN_MODE=()=>S.lang==='en';
@@ -514,7 +517,8 @@ function renderHome(){
   const set=SETS.find(x=>x.id===sid),p=setProg(sid),pct=Math.round(p.done/p.total*100);
   $('hero').innerHTML=`<span class="chip">${T(p.done===p.total?'doneToday':'now')}</span><h2>${esc(title(set))}</h2><p>${T('doneOf',p.done,p.total)}</p><div class="bar"><i style="width:${pct}%"></i></div><button class="btn light" data-open="${sid}">${T(p.done?'cont':'begin')}</button>`;
   $('quick').innerHTML=SETS.slice(0,4).map(s=>{const p=setProg(s.id),ok=p.done===p.total;return `<button class="q${ok?' done':''}" data-open="${s.id}"><span>${ico(s.icon)}</span>${esc(shortT(s))}<em>${ok?T('finished'):num(p.done)+'/'+num(p.total)}</em></button>`;}).join('');
-  $('cats').innerHTML=SETS.map((s,i)=>{const p=setProg(s.id),ok=p.done===p.total;return `<button class="row" data-open="${s.id}"><span class="n">${num(i+1)}</span><span class="t">${esc(title(s))}</span><span class="p${ok?' ok':''}">${ok?T('finished'):p.done?num(p.done)+'/'+num(p.total):''}</span></button>`;}).join('');
+  const order=[SETS.find(x=>x.id==='custom'),...SETS.filter(x=>x.id!=='custom')];
+  $('cats').innerHTML=order.map((s,i)=>{if(s.id==='custom'){const p=setProg(s.id);return `<button class="row mine" data-open="custom"><span class="n">${ico(PEN)}</span><span class="t">${esc(title(s))}</span><span class="p">${s.items.length?num(p.done)+'/'+num(p.total):''}</span></button>`;}i--;const p=setProg(s.id),ok=p.done===p.total;return `<button class="row" data-open="${s.id}"><span class="n">${num(i+1)}</span><span class="t">${esc(title(s))}</span><span class="p${ok?' ok':''}">${ok?T('finished'):p.done?num(p.done)+'/'+num(p.total):''}</span></button>`;}).join('');
 }
 
 const HEART='M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z';
@@ -525,7 +529,7 @@ function cardHTML(sid,i,it,withCounter=true){
   <p class="txt" ${it.mine?'dir="auto"':'dir="rtl" lang="ar"'} data-tap="1">${esc(it.t)}</p>
   ${en&&it.e?`<p class="mean" data-tap="1">${esc(it.e)}</p>`:''}
   ${f?`<div class="fadl"><b>${T('virtue')}</b>${esc(f)}</div>`:''}
-  <div class="foot">${(en?it.se:it.s)?`<span class="src">${esc(en?it.se:it.s)}</span>`:'<span class="src empty"></span>'}${ovr?`<span class="badge">${T('changed')}</span>`:''}
+  <div class="foot">${(en?it.se:it.s)?`<span class="src">${esc(en?it.se:it.s)}</span>`:'<span class="src empty"></span>'}${ovr?`<span class="badge">${T('changed')}</span>`:''}${it.mine&&sid!=='custom'?`<span class="badge">${T('byYou')}</span>`:''}
   <button class="sm" data-edit aria-label="${T('edit')}">${ico(PEN)}</button>
   <button class="sm" data-copy aria-label="${T('copy')}">${ico('M9 9h12v12H9zM5 15V5a2 2 0 0 1 2-2h8')}</button>
   <button class="sm${fav?' on':''}" data-fav aria-label="${T(fav?'favDel':'favAdd')}" aria-pressed="${fav}">${ico(HEART)}</button>
@@ -536,7 +540,7 @@ function cardHTML(sid,i,it,withCounter=true){
 function renderReader(){
   const set=SETS.find(x=>x.id===cur);
   const first=set.items.findIndex((it,i)=>get(cur,i)<N(cur,i,it));
-  let html=(cur==='custom'?`<button class="addbtn" data-add>${ico('M12 5v14M5 12h14')}<span>${T('add')}</span></button>${set.items.length?'':`<p class="empty">${T('myEmpty')}</p>`}`:'')+set.items.map((it,i)=>cardHTML(cur,i,it)).join('');
+  let html=`<button class="addbtn${cur==='custom'?'':' small'}" data-add>${ico('M12 5v14M5 12h14')}<span>${T(cur==='custom'?'add':'addHere')}</span></button>`+(cur==='custom'&&!set.items.length?`<p class="empty">${T('myEmpty')}</p>`:'')+set.items.map((it,i)=>cardHTML(cur,i,it)).join('');
   html+=`<div class="donebox ${first===-1&&set.items.length?'':'hidden'}" id="donebox"><strong>${T('accepted')}</strong><span>${esc(T('doneSet',title(set)))}</span><div class="row2"><button class="btn sol" data-home>${T('home')}</button><button class="btn ghost" data-reset>${T('resetSet')}</button></div></div>`;
   $('cards').innerHTML=html;
   markCur();updProg();
@@ -560,7 +564,7 @@ function tap(sid,i){
 }
 
 function renderFavs(){
-  const list=S.fav.map(k=>{const [sid,key]=k.split(':');const s=SETS.find(x=>x.id===sid);if(!s)return '';const i=sid==='custom'?s.items.findIndex(x=>x.cid===key):+key;return i>=0&&s.items[i]?cardHTML(sid,i,s.items[i],false):'';}).join('');
+  const list=S.fav.map(k=>{const [sid,key]=k.split(':');const s=SETS.find(x=>x.id===sid);if(!s)return '';const i=/^\d+$/.test(key)?+key:s.items.findIndex(x=>x.cid===key);return i>=0&&s.items[i]?cardHTML(sid,i,s.items[i],false):'';}).join('');
   $('favList').innerHTML=list||`<p class="empty">${T('favEmpty')}</p>`;
 }
 
@@ -580,7 +584,7 @@ function search(q){
   $('results').innerHTML=out.slice(0,40).join('')||`<p class="empty">${T('noRes')}</p>`;
 }
 
-let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1600);}
+let tt;function toast(m,ms){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),ms||1600);}
 
 document.addEventListener('click',e=>{
   const b=e.target.closest('button,[data-tap]');if(!b)return;
@@ -591,7 +595,7 @@ document.addEventListener('click',e=>{
   if(b.hasAttribute('data-home')){stack=[];show('home',null,false);return;}
   if(b.hasAttribute('data-reset')||b.id==='resetSet'){S.c[cur]={};save();renderReader();window.scrollTo(0,0);toast(T('toastReset'));return;}
   if(card&&b.dataset.tap&&view==='reader'){if(window.getSelection&&String(window.getSelection()).length&&b.tagName!=='BUTTON')return;tap(card.dataset.sid,+card.dataset.i);return;}
-  if(b.hasAttribute('data-add')){openEdit('custom',-1);return;}
+  if(b.hasAttribute('data-add')){openEdit(view==='reader'&&cur?cur:'custom',-1);return;}
   if(b.dataset.sound){S.sound=b.dataset.sound;save();syncRem();renderSettings();return;}
   if(card&&b.hasAttribute('data-edit')){openEdit(card.dataset.sid,+card.dataset.i);return;}
   if(card&&b.hasAttribute('data-fav')){const k=card.dataset.sid+':'+sk(card.dataset.sid,+card.dataset.i);const ix=S.fav.indexOf(k);ix>=0?S.fav.splice(ix,1):S.fav.push(k);save();const s=SETS.find(x=>x.id===card.dataset.sid);card.outerHTML=cardHTML(card.dataset.sid,+card.dataset.i,s.items[+card.dataset.i],view==='reader');toast(T(ix>=0?'removed':'added'));if(view==='favs')renderFavs();return;}
@@ -632,7 +636,7 @@ function checkRem(){
 
 let ed=null;
 function openEdit(sid,i){
-  const it=i>=0?itemOf(sid,i):null,mine=sid==='custom';
+  const it=i>=0?itemOf(sid,i):null,mine=!it||!!it.mine;
   ed={sid,i,mine,armed:false};
   $('shTitle').textContent=T(mine?(it?'editTitle':'newTitle'):'countTitle');
   $('shTextWrap').classList.toggle('hidden',!mine);$('shMoreWrap').classList.toggle('hidden',!mine);
@@ -652,8 +656,8 @@ $('shForm').onsubmit=e=>{
   if(ed.mine){
     const t=$('shText').value.trim();if(!t){toast(T('needText'));$('shText').focus();return;}
     const rec={t,n,e:$('shMean').value.trim(),note:$('shNote').value.trim()};
-    if(ed.i>=0){const id=itemOf('custom',ed.i).cid;const c=S.custom.find(x=>x.id===id);Object.assign(c,rec);}
-    else S.custom.push(Object.assign({id:'c'+Date.now().toString(36)},rec));
+    if(ed.i>=0){const id=itemOf(ed.sid,ed.i).cid;const c=S.custom.find(x=>x.id===id);Object.assign(c,rec);}
+    else S.custom.push(Object.assign({id:'c'+Date.now().toString(36),set:ed.sid},rec));
   }else{const it=itemOf(ed.sid,ed.i),k=ed.sid+':'+ed.i;if(n===it.n)delete S.ov[k];else S.ov[k]=n;}
   afterEdit('saved');
 };
@@ -663,11 +667,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ed)closeEdit();});
 $('shRestore').onclick=()=>{if(!ed)return;delete S.ov[ed.sid+':'+ed.i];afterEdit('saved');};
 $('shDelete').onclick=()=>{
   if(!ed)return;if(!ed.armed){ed.armed=true;$('shDelete').textContent=T('delSure');return;}
-  const id=itemOf('custom',ed.i).cid;S.custom=S.custom.filter(x=>x.id!==id);S.fav=S.fav.filter(k=>k!=='custom:'+id);if(S.c.custom)delete S.c.custom[id];
+  const id=itemOf(ed.sid,ed.i).cid;S.custom=S.custom.filter(x=>x.id!==id);S.fav=S.fav.filter(k=>k!==ed.sid+':'+id);if(S.c[ed.sid])delete S.c[ed.sid][id];
   afterEdit('deleted');
 };
 document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{const v=(parseInt($('shCount').value,10)||0)+(+b.dataset.step);$('shCount').value=Math.max(1,Math.min(9999,v));});
-$('soundTest').onclick=()=>{try{NA&&NA.previewSound&&NA.previewSound(S.sound||'default');}catch(e){}};
+$('soundTest').onclick=()=>{try{if(NA&&NA.previewSound){const r=NA.previewSound(S.sound||'default');if(r==='muted')toast(T('muted'),5000);}}catch(e){}};
+$('addHome').onclick=()=>{show('reader','custom');openEdit('custom',-1);};
 
 window.unsBack=()=>{if(ed){closeEdit();return true;}if(view==='home'){if($('q').value){$('q').value='';search('');return true;}return false;}$('back').click();return true;};
 const _o=new URLSearchParams(location.search).get('open');
