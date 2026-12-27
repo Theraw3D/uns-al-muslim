@@ -9,6 +9,7 @@ import android.graphics.Color
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.view.View
 import android.view.WindowInsets
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
@@ -18,6 +19,8 @@ import android.widget.FrameLayout
 class MainActivity : Activity() {
 
     private lateinit var web: WebView
+    private var insetTop = 0
+    private var insetBottom = 0
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -33,6 +36,10 @@ class MainActivity : Activity() {
             isVerticalScrollBarEnabled = false
             addJavascriptInterface(UnsBridge(this@MainActivity), "UnsAndroid")
             webViewClient = object : WebViewClient() {
+                override fun onPageFinished(view: WebView, url: String) {
+                    pushInsets()
+                }
+
                 override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                     val url = request.url
                     if (url.scheme == "file") return false
@@ -44,18 +51,41 @@ class MainActivity : Activity() {
         root.addView(web, FrameLayout.LayoutParams(-1, -1))
         setContentView(root)
 
-        // Keep content clear of the status and navigation bars (Android 15 draws edge to edge).
-        root.setOnApplyWindowInsetsListener { v, insets ->
-            val bars = if (Build.VERSION.SDK_INT >= 30)
-                insets.getInsets(WindowInsets.Type.systemBars()).let { intArrayOf(it.left, it.top, it.right, it.bottom) }
-            else
+        // Draw edge to edge on every Android version, and tell the page how tall the
+        // status bar and the navigation bar (buttons or gesture bar) are, so it can
+        // pad around them. This keeps the last dhikr and the bottom menu visible.
+        window.statusBarColor = Color.TRANSPARENT
+        window.navigationBarColor = Color.TRANSPARENT
+        if (Build.VERSION.SDK_INT >= 29) window.isNavigationBarContrastEnforced = false
+        if (Build.VERSION.SDK_INT >= 30) {
+            window.setDecorFitsSystemWindows(false)
+        } else {
+            @Suppress("DEPRECATION")
+            window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LAYOUT_STABLE or
+                View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+        }
+        root.setOnApplyWindowInsetsListener { _, insets ->
+            if (Build.VERSION.SDK_INT >= 30) {
+                val b = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
+                insetTop = b.top; insetBottom = b.bottom
+            } else {
                 @Suppress("DEPRECATION")
-                intArrayOf(insets.systemWindowInsetLeft, insets.systemWindowInsetTop, insets.systemWindowInsetRight, insets.systemWindowInsetBottom)
-            v.setPadding(bars[0], bars[1], bars[2], bars[3])
+                run { insetTop = insets.systemWindowInsetTop; insetBottom = insets.systemWindowInsetBottom }
+            }
+            pushInsets()
             insets
         }
+        root.requestApplyInsets()
 
         web.loadUrl(startUrl(intent))
+    }
+
+    private fun pushInsets() {
+        if (!::web.isInitialized) return
+        val d = resources.displayMetrics.density
+        val js = "document.documentElement.style.setProperty('--sat','${insetTop / d}px');" +
+            "document.documentElement.style.setProperty('--sab','${insetBottom / d}px');"
+        web.post { web.evaluateJavascript(js, null) }
     }
 
     private fun startUrl(i: Intent?): String {
